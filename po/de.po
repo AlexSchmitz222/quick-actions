@@ -1,9 +1,9 @@
-# German translation of Trackpad Gestures.
-# This file is distributed under the same license as Trackpad Gestures (GPL-2.0-or-later).
+# German translation of Quick Actions.
+# This file is distributed under the same license as Quick Actions (GPL-2.0-or-later).
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: trackpad-gestures\n"
+"Project-Id-Version: quick-actions\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -18,7 +18,7 @@ msgstr "Nichts"
 msgid "Workspaces"
 msgstr "Arbeitsflächen"
 
-#: extension/core/gestures.js:41
+#: extension/core/gestures.js:41 extension/core/shortcuts.js:30
 msgid "Overview"
 msgstr "Übersicht"
 
@@ -30,71 +30,183 @@ msgstr "Lautstärke"
 msgid "Screen brightness"
 msgstr "Bildschirmhelligkeit"
 
-#: extension/gnome/prefsUi.js:23
+#: extension/core/shortcuts.js:25
+msgid "Screenshot: choose area, screen or window"
+msgstr "Bildschirmfoto: Bereich, Bildschirm oder Fenster wählen"
+
+#: extension/core/shortcuts.js:26
+msgid "Screenshot of the whole screen"
+msgstr "Bildschirmfoto des ganzen Bildschirms"
+
+#: extension/core/shortcuts.js:27
+msgid "Screenshot of the active window"
+msgstr "Bildschirmfoto des aktiven Fensters"
+
+#: extension/core/shortcuts.js:28
+msgid "Screen recording"
+msgstr "Bildschirmaufnahme"
+
+#: extension/core/shortcuts.js:29
+msgid "Lock screen"
+msgstr "Bildschirm sperren"
+
+#: extension/core/shortcuts.js:31
+msgid "App grid"
+msgstr "App-Übersicht"
+
+#: extension/gnome/prefsUi.js:25 extension/gnome/shortcutsUi.js:86
 #, c-format
 msgid "%s (not available)"
 msgstr "%s (nicht verfügbar)"
 
-#: extension/gnome/prefsUi.js:64
-msgid "Gestures"
-msgstr "Gesten"
+#: extension/gnome/prefsUi.js:66
+msgid "Actions"
+msgstr "Aktionen"
 
-#: extension/gnome/prefsUi.js:70
+#: extension/gnome/prefsUi.js:72
 msgid "Touchpad Gesture Customization is still on"
 msgstr "Touchpad Gesture Customization ist noch eingeschaltet"
 
-#: extension/gnome/prefsUi.js:71
+#: extension/gnome/prefsUi.js:73
 msgid "Both extensions react to the same swipes. Turn it off in the Extensions app."
 msgstr "Beide Erweiterungen reagieren auf dieselben Wischgesten. Schalte sie in der Erweiterungen-App aus."
 
-#: extension/gnome/prefsUi.js:95
+#: extension/gnome/prefsUi.js:103
 msgid "Three fingers"
 msgstr "Drei Finger"
 
-#: extension/gnome/prefsUi.js:95
+#: extension/gnome/prefsUi.js:103
 msgid "Four fingers"
 msgstr "Vier Finger"
 
-#: extension/gnome/prefsUi.js:99
+#: extension/gnome/prefsUi.js:107
 msgid "Swipe left or right"
 msgstr "Nach links oder rechts wischen"
 
-#: extension/gnome/prefsUi.js:99
+#: extension/gnome/prefsUi.js:107
 msgid "Swipe up or down"
 msgstr "Nach oben oder unten wischen"
 
-#: extension/gnome/prefsUi.js:109
+#: extension/gnome/prefsUi.js:117
 msgid "Volume and brightness"
 msgstr "Lautstärke und Helligkeit"
 
-#: extension/gnome/prefsUi.js:110
+#: extension/gnome/prefsUi.js:118
 msgid "The volume swipe changes the volume where the music plays: with Media Deck also on another device, e.g. via Spotify Connect."
 msgstr "Die Lautstärke-Geste ändert die Lautstärke dort, wo die Musik läuft: mit Media Deck auch auf einem anderen Gerät, z. B. über Spotify Connect."
 
-#: extension/gnome/prefsUi.js:113
+#: extension/gnome/prefsUi.js:121
 msgid "Speed"
 msgstr "Geschwindigkeit"
 
-#: extension/gnome/prefsUi.js:114
+#: extension/gnome/prefsUi.js:122
 msgid "1: one swipe across the touchpad covers the whole range"
 msgstr "1: einmal über das ganze Touchpad wischen deckt den ganzen Bereich ab"
 
-#: extension/gnome/prefsUi.js:121
+#: extension/gnome/prefsUi.js:129
 msgid "Reverse direction"
 msgstr "Richtung umkehren"
 
-#: extension/gnome/prefsUi.js:122
+#: extension/gnome/prefsUi.js:130
 msgid "Off: up and right make it louder or brighter"
 msgstr "Aus: nach oben und rechts wird es lauter bzw. heller"
 
-#: extension/gnome/prefsUi.js:128 extension/gnome/prefsUi.js:129
+#: extension/gnome/prefsUi.js:136 extension/gnome/prefsUi.js:137
 msgid "Language"
 msgstr "Sprache"
 
-#: extension/gnome/prefsUi.js:130
+#: extension/gnome/prefsUi.js:138
 msgid "System language"
 msgstr "Systemsprache"
 
-#: extension/gnome/prefsUi.js:133
+#: extension/gnome/prefsUi.js:141
 msgid "Applies when the window is opened again"
 msgstr "Gilt, sobald das Fenster neu geöffnet wird"
+
+#: extension/gnome/shortcutsUi.js:56
+msgid "Keyboard shortcuts"
+msgstr "Tastenkürzel"
+
+#: extension/gnome/shortcutsUi.js:57
+msgid "If GNOME uses the same keys, Quick Actions takes them over while it is on and gives them back afterwards."
+msgstr "Belegt GNOME dieselben Tasten, übernimmt Quick Actions sie, solange es eingeschaltet ist, und gibt sie danach zurück."
+
+#: extension/gnome/shortcutsUi.js:59 extension/gnome/shortcutsUi.js:153
+msgid "Add shortcut"
+msgstr "Tastenkürzel hinzufügen"
+
+#: extension/gnome/shortcutsUi.js:79
+#, c-format
+msgid "Open %s"
+msgstr "%s öffnen"
+
+#: extension/gnome/shortcutsUi.js:82
+#, c-format
+msgid "Run %s"
+msgstr "%s ausführen"
+
+#: extension/gnome/shortcutsUi.js:101 extension/gnome/shortcutsUi.js:292
+#, c-format
+msgid "Instead of GNOME: %s"
+msgstr "Statt GNOME: %s"
+
+#: extension/gnome/shortcutsUi.js:107
+msgid "Remove"
+msgstr "Entfernen"
+
+#: extension/gnome/shortcutsUi.js:143
+msgid "Open an app"
+msgstr "App öffnen"
+
+#: extension/gnome/shortcutsUi.js:144
+msgid "Run a command"
+msgstr "Befehl ausführen"
+
+#: extension/gnome/shortcutsUi.js:153
+msgid "Change shortcut"
+msgstr "Tastenkürzel ändern"
+
+#: extension/gnome/shortcutsUi.js:157
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: extension/gnome/shortcutsUi.js:160
+msgid "Save"
+msgstr "Speichern"
+
+#: extension/gnome/shortcutsUi.js:169
+msgid "None"
+msgstr "Keine"
+
+#: extension/gnome/shortcutsUi.js:171
+msgid "Keys"
+msgstr "Tasten"
+
+#: extension/gnome/shortcutsUi.js:177
+msgid "Action"
+msgstr "Aktion"
+
+#: extension/gnome/shortcutsUi.js:184
+msgid "App"
+msgstr "App"
+
+#: extension/gnome/shortcutsUi.js:190
+msgid "Command"
+msgstr "Befehl"
+
+#: extension/gnome/shortcutsUi.js:268
+msgid "Use at least one of Super, Ctrl, Alt or Shift with this key"
+msgstr "Diese Taste nur zusammen mit Super, Strg, Alt oder Umschalt"
+
+#: extension/gnome/shortcutsUi.js:287
+msgid "Press the new keys – Esc cancels"
+msgstr "Neue Tasten drücken – Esc bricht ab"
+
+#: extension/gnome/shortcutsUi.js:289
+#, c-format
+msgid "Already used for: %s"
+msgstr "Schon belegt mit: %s"
+
+#: extension/gnome/shortcutsUi.js:294
+msgid "Click to record the keys"
+msgstr "Klicken, um die Tasten aufzunehmen"

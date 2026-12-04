@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// Trackpad Gestures – one-time import of the settings of Touchpad Gesture Customization
+// Quick Actions – one-time import of the settings of Touchpad Gesture Customization
 // (GNOME adapter; the mapping is core/actions.js).
 
 import Gio from 'gi://Gio';
@@ -24,7 +24,7 @@ function oldSettings() {
             if (schema)
                 return new Gio.Settings({settings_schema: schema});
         } catch (e) {
-            console.warn(`[trackpad-gestures] cannot read ${dir}: ${e.message}`);
+            console.warn(`[quick-actions] cannot read ${dir}: ${e.message}`);
         }
     }
     return null;
@@ -46,7 +46,7 @@ export function importOnce(settings) {
     const speed = importSpeed(OLD_SPEED_KEYS.filter(k => schema.has_key(k)).map(k => old.get_double(k)));
     if (speed !== null)
         settings.set_double('adjust-speed', speed);
-    console.log(`[trackpad-gestures] took over the gestures of Touchpad Gesture Customization: ${JSON.stringify(values)}` +
+    console.log(`[quick-actions] took over the gestures of Touchpad Gesture Customization: ${JSON.stringify(values)}` +
         (skipped.length ? `; no equivalent for ${skipped.map(s => `${s.key}=${s.value}`).join(', ')}` : ''));
 }
 

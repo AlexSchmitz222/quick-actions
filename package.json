@@ -1,5 +1,5 @@
 {
-  "name": "trackpad-gestures",
+  "name": "quick-actions",
   "private": true,
   "type": "module",
   "description": "Development tooling only (tests, lint) – the extension itself has no npm dependencies.",

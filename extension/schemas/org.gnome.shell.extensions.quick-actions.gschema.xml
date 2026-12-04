@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 <schemalist>
-  <schema id="org.gnome.shell.extensions.trackpad-gestures" path="/org/gnome/shell/extensions/trackpad-gestures/">
+  <schema id="org.gnome.shell.extensions.quick-actions" path="/org/gnome/shell/extensions/quick-actions/">
     <key name="swipe-3-horizontal" type="s">
       <default>'workspaces'</default>
       <summary>Three-finger swipe left or right</summary>
@@ -21,6 +21,16 @@
       <default>'volume'</default>
       <summary>Four-finger swipe up or down</summary>
       <description>none, overview, volume, brightness, or a provider action "Provider/id".</description>
+    </key>
+    <key name="shortcuts" type="a(ss)">
+      <default><![CDATA[[('<Shift><Super>s', 'screenshot-ui')]]]></default>
+      <summary>Keyboard shortcuts</summary>
+      <description>Pairs of an accelerator (GTK notation, e.g. "&lt;Shift&gt;&lt;Super&gt;s") and an action: screenshot-ui, screenshot-screen, screenshot-window, screen-recording, lock, overview, app-grid, "app:&lt;desktop id&gt;", "command:&lt;command line&gt;" or a provider action "Provider/id".</description>
+    </key>
+    <key name="freed-bindings" type="as">
+      <default>[]</default>
+      <summary>Internal: GNOME shortcuts taken over by a shortcut of Quick Actions</summary>
+      <description>Entries "schema|key|accelerator"; put back when the shortcut changes or the extension is turned off.</description>
     </key>
     <key name="adjust-speed" type="d">
       <range min="0.25" max="4"/>

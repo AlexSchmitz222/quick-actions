@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// Trackpad Gestures – actions offered by other extensions, and the settings import from
+// Quick Actions – actions offered by other extensions, and the settings import from
 // Touchpad Gesture Customization (desktop-independent, tested with node).
 //
 // Other extensions offer actions through the D-Bus interface io.github.alexschmitz222.Actions1
 // (contract: HACKING.md "Actions1"). Each provider owns a bus name with the prefix
-// PROVIDER_PREFIX; trackpad-gestures finds them by that prefix, so a new integration needs
+// PROVIDER_PREFIX; quick-actions finds them by that prefix, so a new integration needs
 // no change here.
 
 import {ACTION, HORIZONTAL, SLOTS, VERTICAL, allowedIn} from './gestures.js';

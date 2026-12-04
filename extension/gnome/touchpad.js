@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// Trackpad Gestures – touchpad swipes with a chosen number of fingers (GNOME adapter).
+// Quick Actions – touchpad swipes with a chosen number of fingers (GNOME adapter).
 //
 // FingerSwipe turns Clutter touchpad events into begin / update / end signals with the
 // same signature as GNOME's own touchpad gesture inside SwipeTracker, so it can replace

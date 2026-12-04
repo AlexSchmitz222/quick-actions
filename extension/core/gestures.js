@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// Trackpad Gestures – which gesture does what, and how a swipe is recognized
+// Quick Actions – which gesture does what, and how a swipe is recognized
 // (desktop-independent, tested with node).
 //
 // A gesture slot is a finger count plus an orientation (e.g. 4 fingers, vertical). Each slot

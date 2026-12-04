@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// Trackpad Gestures – content of the preferences window (libadwaita); prefs.js is the entry
+// Quick Actions – content of the preferences window (libadwaita); prefs.js is the entry
 // point. Kept apart so tests/gnome/prefs_smoke.js can build it without GNOME Shell.
 
 import Adw from 'gi://Adw';
@@ -9,9 +9,11 @@ import Gtk from 'gi://Gtk';
 import {_} from '../core/i18n.js';
 import {BUILTIN_ACTIONS, FINGERS, HORIZONTAL, SLOTS, allowedIn} from '../core/gestures.js';
 import {parseProviderAction, swipeChoices} from '../core/actions.js';
+import {shortcutChoices} from '../core/shortcuts.js';
 import {LANGUAGE_NAMES, applyLanguage, availableLanguages} from './language.js';
 import {oldExtensionEnabled} from './migrate.js';
 import {Providers} from './providers.js';
+import {ShortcutList} from './shortcutsUi.js';
 
 /** Choices for a slot: fitting built-in actions, provider actions, and the stored value. */
 function slotChoices(orientation, providerChoices, stored) {
@@ -60,8 +62,8 @@ class ChoiceRow {
  */
 export function buildPreferences(window, settings, ext) {
     applyLanguage(ext, settings.get_string('language'));
-    window.set_default_size(560, 680);
-    const page = new Adw.PreferencesPage({title: _('Gestures'), icon_name: 'input-touchpad-symbolic'});
+    window.set_default_size(600, 760);
+    const page = new Adw.PreferencesPage({title: _('Actions'), icon_name: 'input-keyboard-symbolic'});
     window.add(page);
 
     if (oldExtensionEnabled()) {
@@ -75,13 +77,16 @@ export function buildPreferences(window, settings, ext) {
     }
 
     // actions of other extensions appear once they answer (D-Bus, asynchronously)
-    const offered = {choices: []};     // swipe choices from providers
+    const offered = {choices: [], shortcutChoices: []};     // choices from providers
     const rows = [];
+    let shortcuts = null;
     let providers = null;
     try {
         providers = new Providers(() => {
             offered.choices = swipeChoices(providers.actions);
+            offered.shortcutChoices = shortcutChoices(providers.actions);
             rows.forEach(r => r.refresh());
+            shortcuts?.refresh();
         });
         window.connect('close-request', () => {
             providers?.destroy();
@@ -89,8 +94,11 @@ export function buildPreferences(window, settings, ext) {
             return false;
         });
     } catch (e) {
-        console.warn(`[trackpad-gestures] no session bus, only built-in actions: ${e.message}`);
+        console.warn(`[quick-actions] no session bus, only built-in actions: ${e.message}`);
     }
+
+    shortcuts = new ShortcutList(window, settings, offered);
+    page.add(shortcuts.group);
 
     const groupTitles = {3: _('Three fingers'), 4: _('Four fingers')};
     for (const fingers of FINGERS) {

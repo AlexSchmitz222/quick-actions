@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// Trackpad Gestures – swipes that change a value: volume, screen brightness, or an action
+// Quick Actions – swipes that change a value: volume, screen brightness, or an action
 // of another extension (GNOME adapter).
 //
 // The volume swipe first asks providers of the well-known `volume` action (Media Deck: the

@@ -4,6 +4,25 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-04
+
+### Added
+
+- Keyboard shortcuts: screenshot UI, screenshot of the screen or the active window, screen
+  recording, lock screen, overview, app grid, open an app, run a command, and `activate`
+  actions of other extensions (Actions1).
+- Super+Shift+S opens the screenshot UI by default.
+- GNOME shortcuts with the same keys are taken over while the extension is on and given back
+  afterwards; the preferences show what GNOME used them for.
+- Development hook to press key combinations in the test shell.
+
+### Changed
+
+- Renamed from Trackpad Gestures to Quick Actions (uuid
+  `quick-actions@alexschmitz222.github.io`, schema `org.gnome.shell.extensions.quick-actions`).
+  Settings of 0.1.0 are not carried over.
+- The preferences are one page "Actions" with the shortcuts first.
+
 ## [0.1.0] - 2026-12-04
 
 ### Added
@@ -17,4 +36,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - One-time import of the gestures of Touchpad Gesture Customization.
 - English and German, language selectable in the preferences.
 
-[0.1.0]: https://github.com/AlexSchmitz222/trackpad-gestures/releases/tag/v0.1.0
+[0.2.0]: https://github.com/AlexSchmitz222/quick-actions/releases/tag/v0.2.0
+[0.1.0]: https://github.com/AlexSchmitz222/quick-actions/releases/tag/v0.1.0

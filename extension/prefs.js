@@ -6,7 +6,7 @@ import {ExtensionPreferences} from 'resource:///org/gnome/Shell/Extensions/js/ex
 
 import {buildPreferences} from './gnome/prefsUi.js';
 
-export default class TrackpadGesturesPrefs extends ExtensionPreferences {
+export default class QuickActionsPrefs extends ExtensionPreferences {
     fillPreferencesWindow(window) {
         buildPreferences(window, this.getSettings(), this);
     }

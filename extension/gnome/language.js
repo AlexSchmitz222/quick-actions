@@ -56,7 +56,7 @@ export function applyLanguage(ext, lang) {
         const [gettext, ngettext] = catalogTranslator(parseMo(bytes));
         setTranslator(gettext, ngettext, lang);
     } catch (e) {
-        console.warn(`[trackpad-gestures] translation "${lang}" unavailable, using the system language: ${e}`);
+        console.warn(`[quick-actions] translation "${lang}" unavailable, using the system language: ${e}`);
         setTranslator(ext.gettext.bind(ext), ext.ngettext.bind(ext));
     }
 }

@@ -1,17 +1,22 @@
-# Hacking on Trackpad Gestures
+# Hacking on Quick Actions
 
 ## Layout
 
 | Path | What lives there | May import GNOME? |
 |---|---|---|
 | `extension/core/gestures.js` | Gesture slots, built-in actions, `SwipeRecognizer`, value changes | **No** |
+| `extension/core/shortcuts.js` | Shortcut actions, accelerators, conflicts with GNOME's shortcuts | **No** |
 | `extension/core/actions.js` | Actions1 protocol helpers, import from Touchpad Gesture Customization | **No** |
 | `extension/gnome/touchpad.js` | `FingerSwipe`: Clutter touchpad events → begin/update/end | Yes |
 | `extension/gnome/shellTrackers.js` | GNOME's workspace/overview/app-grid swipes with chosen fingers | Yes |
 | `extension/gnome/adjust.js` | Volume, brightness and provider actions along a swipe | Yes |
+| `extension/gnome/shortcuts.js` | Grabbing key combinations, running shortcut actions | Yes |
+| `extension/gnome/keybindings.js` | GNOME's shortcuts: reading, taking over, giving back | Yes |
 | `extension/gnome/providers.js` | Finding and calling Actions1 providers | Yes |
 | `extension/gnome/migrate.js` | One-time settings import | Yes |
 | `extension/gnome/prefsUi.js` | Preferences window | Yes |
+| `extension/gnome/shortcutsUi.js` | Shortcut list and the dialog to record one | Yes |
+| `extension/gnome/debug.js` | Development only: presses keys on a virtual keyboard | Yes |
 
 ## How GNOME's swipes are taken over
 
@@ -24,8 +29,29 @@ animations (`_beginTouchpadGesture` …) stay untouched. `restore()` reconnects 
 way GNOME connects them. Swipes that change a value listen in the capture phase on the stage,
 so GNOME's trackers never see them.
 
-A nested shell gets no touchpad swipes. `TRACKPAD_GESTURES_DEBUG=volume tools/devshell.sh`
+A nested shell gets no touchpad swipes. `QUICK_ACTIONS_DEBUG=volume tools/devshell.sh`
 plays a volume swipe after 10 s; real swipes need a real session.
+
+## Keyboard shortcuts
+
+The setting `shortcuts` (`a(ss)`) holds pairs of accelerator and action. Each combination is
+grabbed with `global.display.grab_accelerator()` and allowed in the normal, overview and popup
+modes – the way GNOME grabs keys for gnome-settings-daemon. A combination can only be grabbed
+once, so `TakenOver` (gnome/keybindings.js) first removes it from GNOME's keybinding schemas
+(shell, wm, mutter, media keys), remembers each removal in `freed-bindings`
+(`schema|key|accelerator`) and puts it back when the shortcut changes or the extension is
+disabled; a leftover entry after a crash is put back on the next start. gnome-settings-daemon
+lets go of a removed media key only a moment later, so failed grabs are retried once after a
+second.
+
+While the preferences record keys they inhibit the compositor's shortcuts
+(`Gdk.Toplevel.inhibit_system_shortcuts`), so combinations GNOME or Quick Actions already use
+reach the dialog. Note: a hidden `Adw.ComboRow` inside an `Adw.Dialog` makes the whole
+window disappear (libadwaita 1.8) – optional rows are added and removed instead.
+
+`QUICK_ACTIONS_DEBUG='press:<Shift><Super>s' tools/devshell.sh` presses a combination on a
+virtual keyboard after 10 s and logs whether the screenshot UI or the overview opened;
+`QUICK_ACTIONS_DEBUG=<action>` (e.g. `lock`) runs a shortcut action directly.
 
 ## Actions1: actions for other extensions
 
@@ -51,8 +77,8 @@ Any extension can offer actions. It owns a bus name `io.github.alexschmitz222.Ac
 </interface>
 ```
 
-- `kind` is `adjust` (a value along a swipe) or `activate` (a single trigger; used by later
-  gesture types). `label` is shown in the preferences, in the provider's language.
+- `kind` is `adjust` (a value along a swipe) or `activate` (a single trigger, offered for
+  keyboard shortcuts as "Label (Name)"). `label` is shown in the preferences, in the provider's language.
 - `Adjust(id, 0)` asks whether the provider would handle the action right now, without
   changing anything. `handled = false` lets the consumer fall back.
 - The well-known id `volume` means "volume where the music plays". The built-in volume swipe

@@ -1,25 +1,26 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0-or-later
 #
-# Runs Trackpad Gestures in a nested, isolated GNOME Shell – together with Media Deck from
+# Runs Quick Actions in a nested, isolated GNOME Shell – together with Media Deck from
 # the sibling repository (if present) and its fake MPRIS player, to test the volume swipe.
 #
 # Own session bus, XDG_RUNTIME_DIR, settings (dconf) and data folder under
-# ~/.cache/trackpad-gestures-devshell – the real session and its extension list stay untouched.
+# ~/.cache/quick-actions-devshell – the real session and its extension list stay untouched.
 # Only the PipeWire/PulseAudio sockets are shared (picture transport, volume).
-# A nested shell gets no touchpad swipes; TRACKPAD_GESTURES_DEBUG=volume plays a volume swipe.
+# A nested shell gets no touchpad swipes; QUICK_ACTIONS_DEBUG=volume plays a volume swipe.
 #
 #   tools/devshell.sh                                    shell with both extensions, fake "Spotify"
-#   TRACKPAD_GESTURES_DEBUG=volume tools/devshell.sh     volume swipe up after 10 s
+#   QUICK_ACTIONS_DEBUG=volume tools/devshell.sh     volume swipe up after 10 s
+#   QUICK_ACTIONS_DEBUG='press:<Shift><Super>s' tools/devshell.sh   press keys after 10 s
 #   FAKE_PLAYER=Rhythmbox tools/devshell.sh              a player that plays on this computer
-#   source ~/.cache/trackpad-gestures-devshell/env       run gsettings / gnome-extensions against it
+#   source ~/.cache/quick-actions-devshell/env       run gsettings / gnome-extensions against it
 #   tools/devshell.sh --reset                            delete the test state
 #
 # Needs /usr/libexec/mutter-devkit (Debian/Ubuntu: mutter-dev-bin) to show a window.
 set -euo pipefail
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-STATE="${TRACKPAD_GESTURES_DEVSHELL:-$HOME/.cache/trackpad-gestures-devshell}"
+STATE="${QUICK_ACTIONS_DEVSHELL:-$HOME/.cache/quick-actions-devshell}"
 MEDIA_DECK="${MEDIA_DECK:-$DIR/../media-deck}"
 UUID="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["uuid"])' "$DIR/extension/metadata.json")"
 

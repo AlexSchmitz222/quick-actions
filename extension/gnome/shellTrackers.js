@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// Trackpad Gestures – GNOME's own swipes for workspaces and the overview, with the chosen
+// Quick Actions – GNOME's own swipes for workspaces and the overview, with the chosen
 // finger counts (GNOME adapter).
 //
 // GNOME Shell drives the workspace switch, the overview and the app grid with SwipeTrackers
@@ -49,7 +49,7 @@ export class ShellTrackers {
         for (const {name, action, tracker, actor} of shellTrackers()) {
             const original = tracker?._touchpadGesture;
             if (!original || !actor || typeof tracker._beginTouchpadGesture !== 'function') {
-                console.warn(`[trackpad-gestures] GNOME's ${name} swipe not found, left as it is`);
+                console.warn(`[quick-actions] GNOME's ${name} swipe not found, left as it is`);
                 continue;
             }
             actor.disconnectObject(original);

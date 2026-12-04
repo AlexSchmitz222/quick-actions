@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
-// Trackpad Gestures – actions offered by other extensions over D-Bus (GNOME adapter).
+// Quick Actions – actions offered by other extensions over D-Bus (GNOME adapter).
 //
 // Providers own a bus name with the prefix io.github.alexschmitz222.Actions. and export
 // io.github.alexschmitz222.Actions1 (contract: HACKING.md). This module finds them on the
@@ -63,7 +63,7 @@ export class Providers {
                             this._load(name, n);
                     });
                 } catch (e) {
-                    console.warn(`[trackpad-gestures] cannot list D-Bus names: ${e.message}`);
+                    console.warn(`[quick-actions] cannot list D-Bus names: ${e.message}`);
                 }
             });
     }
@@ -87,7 +87,7 @@ export class Providers {
             this._providers.set(name, {busName, owner, actions});
             this._onChanged();
         } catch (e) {
-            console.warn(`[trackpad-gestures] provider ${name} not usable: ${e.message}`);
+            console.warn(`[quick-actions] provider ${name} not usable: ${e.message}`);
         }
     }
 
@@ -104,7 +104,22 @@ export class Providers {
         try {
             return await call(this._bus, p.busName, 'Adjust', new GLib.Variant('(sd)', [id, delta]), '(b)');
         } catch (e) {
-            console.warn(`[trackpad-gestures] ${name}.Adjust(${id}): ${e.message}`);
+            console.warn(`[quick-actions] ${name}.Adjust(${id}): ${e.message}`);
+            return false;
+        }
+    }
+
+    /** Asks a provider to run an action; resolves to whether it did (false on errors). */
+    async activate(name, id) {
+        const p = this._providers.get(name);
+        if (!p) {
+            console.warn(`[quick-actions] provider ${name} is not running`);
+            return false;
+        }
+        try {
+            return await call(this._bus, p.busName, 'Activate', new GLib.Variant('(s)', [id]), '(b)');
+        } catch (e) {
+            console.warn(`[quick-actions] ${name}.Activate(${id}): ${e.message}`);
             return false;
         }
     }
