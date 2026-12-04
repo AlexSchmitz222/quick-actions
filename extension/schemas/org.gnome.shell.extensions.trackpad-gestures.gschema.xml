@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<schemalist>
+  <schema id="org.gnome.shell.extensions.trackpad-gestures" path="/org/gnome/shell/extensions/trackpad-gestures/">
+    <key name="swipe-3-horizontal" type="s">
+      <default>'workspaces'</default>
+      <summary>Three-finger swipe left or right</summary>
+      <description>none, workspaces, volume, brightness, or a provider action "Provider/id".</description>
+    </key>
+    <key name="swipe-3-vertical" type="s">
+      <default>'overview'</default>
+      <summary>Three-finger swipe up or down</summary>
+      <description>none, overview, volume, brightness, or a provider action "Provider/id".</description>
+    </key>
+    <key name="swipe-4-horizontal" type="s">
+      <default>'brightness'</default>
+      <summary>Four-finger swipe left or right</summary>
+      <description>none, workspaces, volume, brightness, or a provider action "Provider/id".</description>
+    </key>
+    <key name="swipe-4-vertical" type="s">
+      <default>'volume'</default>
+      <summary>Four-finger swipe up or down</summary>
+      <description>none, overview, volume, brightness, or a provider action "Provider/id".</description>
+    </key>
+    <key name="adjust-speed" type="d">
+      <range min="0.25" max="4"/>
+      <default>1</default>
+      <summary>Speed of volume and brightness swipes</summary>
+      <description>1: a swipe across the whole touchpad covers the whole range.</description>
+    </key>
+    <key name="invert-adjust" type="b">
+      <default>false</default>
+      <summary>Reverse volume and brightness swipes</summary>
+      <description>false: up and right make it louder or brighter.</description>
+    </key>
+    <key name="imported-old-settings" type="b">
+      <default>false</default>
+      <summary>Settings of Touchpad Gesture Customization were taken over</summary>
+      <description>Set after the first start, so the import happens only once.</description>
+    </key>
+    <key name="language" type="s">
+      <default>''</default>
+      <summary>Language</summary>
+      <description>Empty: system language; otherwise a language code of a bundled translation.</description>
+    </key>
+  </schema>
+</schemalist>

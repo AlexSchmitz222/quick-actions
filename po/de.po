@@ -1,0 +1,100 @@
+# German translation of Trackpad Gestures.
+# This file is distributed under the same license as Trackpad Gestures (GPL-2.0-or-later).
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: trackpad-gestures\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: extension/core/gestures.js:39
+msgid "Nothing"
+msgstr "Nichts"
+
+#: extension/core/gestures.js:40
+msgid "Workspaces"
+msgstr "Arbeitsflächen"
+
+#: extension/core/gestures.js:41
+msgid "Overview"
+msgstr "Übersicht"
+
+#: extension/core/gestures.js:42
+msgid "Volume"
+msgstr "Lautstärke"
+
+#: extension/core/gestures.js:43
+msgid "Screen brightness"
+msgstr "Bildschirmhelligkeit"
+
+#: extension/gnome/prefsUi.js:23
+#, c-format
+msgid "%s (not available)"
+msgstr "%s (nicht verfügbar)"
+
+#: extension/gnome/prefsUi.js:64
+msgid "Gestures"
+msgstr "Gesten"
+
+#: extension/gnome/prefsUi.js:70
+msgid "Touchpad Gesture Customization is still on"
+msgstr "Touchpad Gesture Customization ist noch eingeschaltet"
+
+#: extension/gnome/prefsUi.js:71
+msgid "Both extensions react to the same swipes. Turn it off in the Extensions app."
+msgstr "Beide Erweiterungen reagieren auf dieselben Wischgesten. Schalte sie in der Erweiterungen-App aus."
+
+#: extension/gnome/prefsUi.js:95
+msgid "Three fingers"
+msgstr "Drei Finger"
+
+#: extension/gnome/prefsUi.js:95
+msgid "Four fingers"
+msgstr "Vier Finger"
+
+#: extension/gnome/prefsUi.js:99
+msgid "Swipe left or right"
+msgstr "Nach links oder rechts wischen"
+
+#: extension/gnome/prefsUi.js:99
+msgid "Swipe up or down"
+msgstr "Nach oben oder unten wischen"
+
+#: extension/gnome/prefsUi.js:109
+msgid "Volume and brightness"
+msgstr "Lautstärke und Helligkeit"
+
+#: extension/gnome/prefsUi.js:110
+msgid "The volume swipe changes the volume where the music plays: with Media Deck also on another device, e.g. via Spotify Connect."
+msgstr "Die Lautstärke-Geste ändert die Lautstärke dort, wo die Musik läuft: mit Media Deck auch auf einem anderen Gerät, z. B. über Spotify Connect."
+
+#: extension/gnome/prefsUi.js:113
+msgid "Speed"
+msgstr "Geschwindigkeit"
+
+#: extension/gnome/prefsUi.js:114
+msgid "1: one swipe across the touchpad covers the whole range"
+msgstr "1: einmal über das ganze Touchpad wischen deckt den ganzen Bereich ab"
+
+#: extension/gnome/prefsUi.js:121
+msgid "Reverse direction"
+msgstr "Richtung umkehren"
+
+#: extension/gnome/prefsUi.js:122
+msgid "Off: up and right make it louder or brighter"
+msgstr "Aus: nach oben und rechts wird es lauter bzw. heller"
+
+#: extension/gnome/prefsUi.js:128 extension/gnome/prefsUi.js:129
+msgid "Language"
+msgstr "Sprache"
+
+#: extension/gnome/prefsUi.js:130
+msgid "System language"
+msgstr "Systemsprache"
+
+#: extension/gnome/prefsUi.js:133
+msgid "Applies when the window is opened again"
+msgstr "Gilt, sobald das Fenster neu geöffnet wird"

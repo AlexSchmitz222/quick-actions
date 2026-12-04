@@ -1,0 +1,79 @@
+# Hacking on Trackpad Gestures
+
+## Layout
+
+| Path | What lives there | May import GNOME? |
+|---|---|---|
+| `extension/core/gestures.js` | Gesture slots, built-in actions, `SwipeRecognizer`, value changes | **No** |
+| `extension/core/actions.js` | Actions1 protocol helpers, import from Touchpad Gesture Customization | **No** |
+| `extension/gnome/touchpad.js` | `FingerSwipe`: Clutter touchpad events → begin/update/end | Yes |
+| `extension/gnome/shellTrackers.js` | GNOME's workspace/overview/app-grid swipes with chosen fingers | Yes |
+| `extension/gnome/adjust.js` | Volume, brightness and provider actions along a swipe | Yes |
+| `extension/gnome/providers.js` | Finding and calling Actions1 providers | Yes |
+| `extension/gnome/migrate.js` | One-time settings import | Yes |
+| `extension/gnome/prefsUi.js` | Preferences window | Yes |
+
+## How GNOME's swipes are taken over
+
+GNOME Shell 50 has four `SwipeTracker`s with a touchpad gesture that reacts to any swipe with
+three or more fingers: `Main.wm._workspaceAnimation`, `Main.overview`, and inside the overview
+`_workspacesDisplay` and `_appDisplay`. `ShellTrackers.apply()` disconnects each tracker's
+`_touchpadGesture` from its actor and plugs in a `FingerSwipe` that listens on the same actor
+and signal but only for the finger counts assigned to that action (none = off). GNOME's
+animations (`_beginTouchpadGesture` …) stay untouched. `restore()` reconnects the originals the
+way GNOME connects them. Swipes that change a value listen in the capture phase on the stage,
+so GNOME's trackers never see them.
+
+A nested shell gets no touchpad swipes. `TRACKPAD_GESTURES_DEBUG=volume tools/devshell.sh`
+plays a volume swipe after 10 s; real swipes need a real session.
+
+## Actions1: actions for other extensions
+
+Any extension can offer actions. It owns a bus name `io.github.alexschmitz222.Actions.<Name>`
+(`<Name>`: letters, digits, `_`) on the session bus and exports on
+`/io/github/alexschmitz222/Actions`:
+
+```xml
+<interface name="io.github.alexschmitz222.Actions1">
+  <method name="ListActions">
+    <arg name="actions" type="a(sss)" direction="out"/>   <!-- id, kind, label -->
+  </method>
+  <method name="Adjust">
+    <arg name="id" type="s" direction="in"/>
+    <arg name="delta" type="d" direction="in"/>             <!-- part of the full range, -1..1 -->
+    <arg name="handled" type="b" direction="out"/>
+  </method>
+  <method name="Activate">
+    <arg name="id" type="s" direction="in"/>
+    <arg name="handled" type="b" direction="out"/>
+  </method>
+  <signal name="ActionsChanged"/>
+</interface>
+```
+
+- `kind` is `adjust` (a value along a swipe) or `activate` (a single trigger; used by later
+  gesture types). `label` is shown in the preferences, in the provider's language.
+- `Adjust(id, 0)` asks whether the provider would handle the action right now, without
+  changing anything. `handled = false` lets the consumer fall back.
+- The well-known id `volume` means "volume where the music plays". The built-in volume swipe
+  asks providers of `volume` first (Media Deck: only while a player plays on another device)
+  and changes this computer's volume otherwise. Other `adjust` actions appear in the
+  selection as "Label (Name)" and are stored as `Name/id`.
+- Emit `ActionsChanged` when the list or its labels change.
+- Providers usually live in the GNOME Shell process; consumers there must call them
+  asynchronously (a synchronous call to the own process would block).
+
+Providers: Media Deck (`volume`). Planned: Home Bar.
+
+## Releases
+
+1. Raise `version-name` in `extension/metadata.json` (SemVer) and add a
+   `## [<version>] - <date>` section plus its link to `CHANGELOG.md`.
+2. `tools/build.sh release` runs all tests and writes the release ZIP (never overwrites one).
+3. Commit as `Release <version>`, tag `v<version>`, then `tools/build.sh install` and log out
+   and back in (Wayland).
+
+`tools/build.sh`, `tools/i18n.py`, `tools/check_conventions.py`, `eslint.config.js`,
+`.gitignore` and `tests/gnome/prefs_smoke.js` are shared with the author's other extensions
+(template: framework-port-advisor); change them there and sync with
+`python3 ../framework-port-advisor/tools/check_conventions.py --sync .`.

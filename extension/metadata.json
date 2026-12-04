@@ -1,0 +1,12 @@
+{
+    "uuid": "trackpad-gestures@alexschmitz222.github.io",
+    "name": "Trackpad Gestures",
+    "description": "Choose what three- and four-finger swipes on the touchpad do: switch workspaces, open the overview, change the volume or the screen brightness. The volume swipe follows the music: with Media Deck it changes the volume of the device Spotify Connect or Home Bar plays on. Other extensions can offer further actions over D-Bus.",
+    "shell-version": [
+        "50"
+    ],
+    "version-name": "0.1.0",
+    "settings-schema": "org.gnome.shell.extensions.trackpad-gestures",
+    "gettext-domain": "trackpad-gestures@alexschmitz222.github.io",
+    "url": "https://github.com/AlexSchmitz222/trackpad-gestures"
+}
