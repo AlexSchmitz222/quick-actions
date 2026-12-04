@@ -3,7 +3,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 
 import {
-    KIND_ACTIVATE, KIND_ADJUST, PROVIDER_PREFIX, importOldSettings, importSpeed, parseActionList,
+    KIND_ACTIVATE, KIND_ADJUST, PATH_PREFIX, PROVIDER_PREFIX, providerFromPath, providerPath, importOldSettings, importSpeed, parseActionList,
     parseProviderAction, providerActionId, providerName, swipeChoices, volumeProviders,
 } from '../extension/core/actions.js';
 
@@ -13,6 +13,14 @@ test('providerName: only names with the prefix and a plain suffix', () => {
     assert.equal(providerName(`${PROVIDER_PREFIX}Media.Deck`), null);
     assert.equal(providerName(`${PROVIDER_PREFIX}`), null);
     assert.equal(providerName(null), null);
+});
+
+test('every provider has its own object path', () => {
+    assert.equal(providerPath('MediaDeck'), '/io/github/alexschmitz222/Actions/MediaDeck');
+    assert.equal(providerFromPath(providerPath('MediaDeck')), 'MediaDeck');
+    assert.equal(providerFromPath('/io/github/alexschmitz222/Actions'), null);
+    assert.equal(providerFromPath(`${PATH_PREFIX}Media/Deck`), null);
+    assert.equal(providerFromPath(null), null);
 });
 
 test('provider action ids round-trip, built-in ids are not provider actions', () => {

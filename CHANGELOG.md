@@ -4,6 +4,18 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-12-04
+
+### Changed
+
+- Actions1 providers export on their own object path
+  (`/io/github/alexschmitz222/Actions/<Name>`), because all extensions share GNOME Shell's
+  bus connection and one path can be exported only once. Needs Media Deck 0.7.0 or newer.
+
+### Added
+
+- Media Deck's play/pause, next, previous and pop-up actions can be put on shortcuts.
+
 ## [0.2.0] - 2026-12-04
 
 ### Added
@@ -36,5 +48,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - One-time import of the gestures of Touchpad Gesture Customization.
 - English and German, language selectable in the preferences.
 
+[0.3.0]: https://github.com/AlexSchmitz222/quick-actions/releases/tag/v0.3.0
 [0.2.0]: https://github.com/AlexSchmitz222/quick-actions/releases/tag/v0.2.0
 [0.1.0]: https://github.com/AlexSchmitz222/quick-actions/releases/tag/v0.1.0

@@ -56,8 +56,9 @@ virtual keyboard after 10 s and logs whether the screenshot UI or the overview o
 ## Actions1: actions for other extensions
 
 Any extension can offer actions. It owns a bus name `io.github.alexschmitz222.Actions.<Name>`
-(`<Name>`: letters, digits, `_`) on the session bus and exports on
-`/io/github/alexschmitz222/Actions`:
+(`<Name>`: letters, digits, `_`) on the session bus and exports on its own object path
+`/io/github/alexschmitz222/Actions/<Name>` – all extensions share GNOME Shell's bus connection,
+where a path can be exported only once and every bus name leads to the same connection:
 
 ```xml
 <interface name="io.github.alexschmitz222.Actions1">
@@ -89,7 +90,11 @@ Any extension can offer actions. It owns a bus name `io.github.alexschmitz222.Ac
 - Providers usually live in the GNOME Shell process; consumers there must call them
   asynchronously (a synchronous call to the own process would block).
 
-Providers: Media Deck (`volume`). Planned: Home Bar.
+- Emit `ActionsChanged` on the provider's own path; consumers tell providers apart by path.
+- Make the export optional: if it fails, log it and keep the rest of the extension working.
+
+Providers: Media Deck (`volume`; `play-pause`, `next`, `previous`, `open-popup`). Planned:
+Home Bar.
 
 ## Releases
 

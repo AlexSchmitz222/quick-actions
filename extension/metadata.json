@@ -5,7 +5,7 @@
     "shell-version": [
         "50"
     ],
-    "version-name": "0.2.0",
+    "version-name": "0.3.0",
     "settings-schema": "org.gnome.shell.extensions.quick-actions",
     "gettext-domain": "quick-actions@alexschmitz222.github.io",
     "url": "https://github.com/AlexSchmitz222/quick-actions"

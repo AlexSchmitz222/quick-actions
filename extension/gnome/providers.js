@@ -10,13 +10,13 @@
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 
-import {INTERFACE, OBJECT_PATH, PROVIDER_PREFIX, parseActionList, providerName} from '../core/actions.js';
+import {INTERFACE, PROVIDER_PREFIX, parseActionList, providerFromPath, providerName, providerPath} from '../core/actions.js';
 
 const TIMEOUT_MS = 1000;
 
-function call(bus, busName, method, params, replyType) {
+function call(bus, busName, name, method, params, replyType) {
     return new Promise((resolve, reject) => {
-        bus.call(busName, OBJECT_PATH, INTERFACE, method, params, new GLib.VariantType(replyType),
+        bus.call(busName, providerPath(name), INTERFACE, method, params, new GLib.VariantType(replyType),
             Gio.DBusCallFlags.NO_AUTO_START, TIMEOUT_MS, null, (connection, result) => {
                 try {
                     resolve(connection.call_finish(result).deepUnpack()[0]);
@@ -46,12 +46,13 @@ export class Providers {
                 else if (this._providers.delete(name))
                     this._onChanged();
             });
-        this._actionsId = this._bus.signal_subscribe(null, INTERFACE, 'ActionsChanged', OBJECT_PATH, null,
-            Gio.DBusSignalFlags.NONE, (_connection, sender) => {
-                for (const [name, p] of this._providers) {
-                    if (p.owner === sender)
-                        this._load(name, p.busName);
-                }
+        // providers in GNOME Shell share one sender, so the object path tells them apart
+        this._actionsId = this._bus.signal_subscribe(null, INTERFACE, 'ActionsChanged', null, null,
+            Gio.DBusSignalFlags.NONE, (_connection, sender, path) => {
+                const name = providerFromPath(path);
+                const p = name ? this._providers.get(name) : null;
+                if (p && p.owner === sender)
+                    this._load(name, p.busName);
             });
         this._bus.call('org.freedesktop.DBus', '/org/freedesktop/DBus', 'org.freedesktop.DBus', 'ListNames',
             null, new GLib.VariantType('(as)'), Gio.DBusCallFlags.NONE, TIMEOUT_MS, null, (connection, result) => {
@@ -81,7 +82,7 @@ export class Providers {
                         }
                     });
             });
-            const actions = parseActionList(await call(this._bus, busName, 'ListActions', null, '(a(sss))'));
+            const actions = parseActionList(await call(this._bus, busName, name, 'ListActions', null, '(a(sss))'));
             if (this._destroyed)
                 return;
             this._providers.set(name, {busName, owner, actions});
@@ -102,7 +103,7 @@ export class Providers {
         if (!p)
             return false;
         try {
-            return await call(this._bus, p.busName, 'Adjust', new GLib.Variant('(sd)', [id, delta]), '(b)');
+            return await call(this._bus, p.busName, name, 'Adjust', new GLib.Variant('(sd)', [id, delta]), '(b)');
         } catch (e) {
             console.warn(`[quick-actions] ${name}.Adjust(${id}): ${e.message}`);
             return false;
@@ -117,7 +118,7 @@ export class Providers {
             return false;
         }
         try {
-            return await call(this._bus, p.busName, 'Activate', new GLib.Variant('(s)', [id]), '(b)');
+            return await call(this._bus, p.busName, name, 'Activate', new GLib.Variant('(s)', [id]), '(b)');
         } catch (e) {
             console.warn(`[quick-actions] ${name}.Activate(${id}): ${e.message}`);
             return false;

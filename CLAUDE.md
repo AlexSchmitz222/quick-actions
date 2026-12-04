@@ -13,6 +13,6 @@ Development notes are in [HACKING.md](HACKING.md).
   three-finger swipes; written from scratch (not a fork), GPL-2.0-or-later.
 - Integrations only through the D-Bus interface `io.github.alexschmitz222.Actions1`
   (HACKING.md); never import or call other extensions directly. Media Deck provides `volume`.
-- Planned next: `activate` actions in Media Deck (play/pause, next where the music plays),
-  Home Bar scenes and Quick Run's popup as shortcut actions; tap/hold gestures (media: play/pause, next/previous track where the music
+- Planned next: Home Bar scenes and Quick Run's popup as shortcut actions (Actions1);
+  tap/hold gestures (media: play/pause, next/previous track where the music
   plays), Home Bar actions (dim lights, scenes), custom commands.

@@ -11,8 +11,24 @@
 import {ACTION, HORIZONTAL, SLOTS, VERTICAL, allowedIn} from './gestures.js';
 
 export const INTERFACE = 'io.github.alexschmitz222.Actions1';
-export const OBJECT_PATH = '/io/github/alexschmitz222/Actions';
 export const PROVIDER_PREFIX = 'io.github.alexschmitz222.Actions.';
+
+/**
+ * Object paths of providers start with this, followed by the provider name:
+ * /io/github/alexschmitz222/Actions/MediaDeck. Extensions share GNOME Shell's bus connection,
+ * so every provider needs its own path (one path can be exported only once per connection).
+ */
+export const PATH_PREFIX = '/io/github/alexschmitz222/Actions/';
+
+/** Object path of a provider. */
+export const providerPath = name => PATH_PREFIX + name;
+
+/** Provider name from an object path, null for other paths. */
+export function providerFromPath(path) {
+    if (typeof path !== 'string' || !path.startsWith(PATH_PREFIX))
+        return null;
+    return providerName(PROVIDER_PREFIX + path.slice(PATH_PREFIX.length));
+}
 
 export const KIND_ADJUST = 'adjust';
 export const KIND_ACTIVATE = 'activate';
