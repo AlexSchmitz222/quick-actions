@@ -20,3 +20,5 @@ Development notes are in [HACKING.md](HACKING.md).
   touchpad – the nested shell has none; ask the user how they feel before tuning `HOLD_MS`.
 - GitHub: https://github.com/AlexSchmitz222/quick-actions (remote over HTTPS, as the other
   extensions; the user pushes).
+- Logo: `docs/logo.svg` (Material Design Icons "gesture-tap", Apache-2.0). No header row –
+  Quick Actions has no popup of its own.

@@ -1,3 +1,5 @@
+<img src="docs/logo.svg" alt="" width="96" align="right">
+
 # Quick Actions
 
 A GNOME Shell extension for keyboard shortcuts and touchpad gestures in one place. Shortcuts
@@ -155,3 +157,5 @@ swipes and shortcuts are taken over.
 
 GPL-2.0-or-later, see [LICENSE](LICENSE). Written from scratch; the approach to GNOME's swipe
 trackers follows Touchpad Gesture Customization and gnome-gesture-improvements.
+
+The logo (`docs/logo.svg`) uses the icon "gesture-tap" from [Material Design Icons](https://pictogrammers.com/library/mdi/) by Pictogrammers, Apache-2.0.
