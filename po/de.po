@@ -18,7 +18,7 @@ msgstr "Nichts"
 msgid "Workspaces"
 msgstr "Arbeitsflächen"
 
-#: extension/core/gestures.js:41 extension/core/shortcuts.js:30
+#: extension/core/gestures.js:41 extension/core/shortcuts.js:34
 msgid "Overview"
 msgstr "Übersicht"
 
@@ -30,31 +30,41 @@ msgstr "Lautstärke"
 msgid "Screen brightness"
 msgstr "Bildschirmhelligkeit"
 
-#: extension/core/shortcuts.js:25
+#: extension/core/shortcuts.js:29
 msgid "Screenshot: choose area, screen or window"
 msgstr "Bildschirmfoto: Bereich, Bildschirm oder Fenster wählen"
 
-#: extension/core/shortcuts.js:26
+#: extension/core/shortcuts.js:30
 msgid "Screenshot of the whole screen"
 msgstr "Bildschirmfoto des ganzen Bildschirms"
 
-#: extension/core/shortcuts.js:27
+#: extension/core/shortcuts.js:31
 msgid "Screenshot of the active window"
 msgstr "Bildschirmfoto des aktiven Fensters"
 
-#: extension/core/shortcuts.js:28
+#: extension/core/shortcuts.js:32
 msgid "Screen recording"
 msgstr "Bildschirmaufnahme"
 
-#: extension/core/shortcuts.js:29
+#: extension/core/shortcuts.js:33
 msgid "Lock screen"
 msgstr "Bildschirm sperren"
 
-#: extension/core/shortcuts.js:31
+#: extension/core/shortcuts.js:35
 msgid "App grid"
 msgstr "App-Übersicht"
 
-#: extension/gnome/prefsUi.js:25 extension/gnome/shortcutsUi.js:86
+#: extension/core/shortcuts.js:85
+#, c-format
+msgid "%s: up"
+msgstr "%s: höher"
+
+#: extension/core/shortcuts.js:87
+#, c-format
+msgid "%s: down"
+msgstr "%s: niedriger"
+
+#: extension/gnome/prefsUi.js:25 extension/gnome/shortcutsUi.js:265
 #, c-format
 msgid "%s (not available)"
 msgstr "%s (nicht verfügbar)"
@@ -123,90 +133,90 @@ msgstr "Systemsprache"
 msgid "Applies when the window is opened again"
 msgstr "Gilt, sobald das Fenster neu geöffnet wird"
 
-#: extension/gnome/shortcutsUi.js:56
-msgid "Keyboard shortcuts"
-msgstr "Tastenkürzel"
-
-#: extension/gnome/shortcutsUi.js:57
-msgid "If GNOME uses the same keys, Quick Actions takes them over while it is on and gives them back afterwards."
-msgstr "Belegt GNOME dieselben Tasten, übernimmt Quick Actions sie, solange es eingeschaltet ist, und gibt sie danach zurück."
-
-#: extension/gnome/shortcutsUi.js:59 extension/gnome/shortcutsUi.js:153
-msgid "Add shortcut"
-msgstr "Tastenkürzel hinzufügen"
-
-#: extension/gnome/shortcutsUi.js:79
-#, c-format
-msgid "Open %s"
-msgstr "%s öffnen"
-
-#: extension/gnome/shortcutsUi.js:82
-#, c-format
-msgid "Run %s"
-msgstr "%s ausführen"
-
-#: extension/gnome/shortcutsUi.js:101 extension/gnome/shortcutsUi.js:292
-#, c-format
-msgid "Instead of GNOME: %s"
-msgstr "Statt GNOME: %s"
-
-#: extension/gnome/shortcutsUi.js:107
-msgid "Remove"
-msgstr "Entfernen"
-
-#: extension/gnome/shortcutsUi.js:143
+#: extension/gnome/shortcutsUi.js:59
 msgid "Open an app"
 msgstr "App öffnen"
 
-#: extension/gnome/shortcutsUi.js:144
+#: extension/gnome/shortcutsUi.js:60
 msgid "Run a command"
 msgstr "Befehl ausführen"
 
-#: extension/gnome/shortcutsUi.js:153
+#: extension/gnome/shortcutsUi.js:69
 msgid "Change shortcut"
 msgstr "Tastenkürzel ändern"
 
-#: extension/gnome/shortcutsUi.js:157
+#: extension/gnome/shortcutsUi.js:69 extension/gnome/shortcutsUi.js:237
+msgid "Add shortcut"
+msgstr "Tastenkürzel hinzufügen"
+
+#: extension/gnome/shortcutsUi.js:73
 msgid "Cancel"
 msgstr "Abbrechen"
 
-#: extension/gnome/shortcutsUi.js:160
+#: extension/gnome/shortcutsUi.js:76
 msgid "Save"
 msgstr "Speichern"
 
-#: extension/gnome/shortcutsUi.js:169
+#: extension/gnome/shortcutsUi.js:85
 msgid "None"
 msgstr "Keine"
 
-#: extension/gnome/shortcutsUi.js:171
+#: extension/gnome/shortcutsUi.js:87
 msgid "Keys"
 msgstr "Tasten"
 
-#: extension/gnome/shortcutsUi.js:177
+#: extension/gnome/shortcutsUi.js:93
 msgid "Action"
 msgstr "Aktion"
 
-#: extension/gnome/shortcutsUi.js:184
+#: extension/gnome/shortcutsUi.js:100
 msgid "App"
 msgstr "App"
 
-#: extension/gnome/shortcutsUi.js:190
+#: extension/gnome/shortcutsUi.js:105
 msgid "Command"
 msgstr "Befehl"
 
-#: extension/gnome/shortcutsUi.js:268
+#: extension/gnome/shortcutsUi.js:184
 msgid "Use at least one of Super, Ctrl, Alt or Shift with this key"
 msgstr "Diese Taste nur zusammen mit Super, Strg, Alt oder Umschalt"
 
-#: extension/gnome/shortcutsUi.js:287
+#: extension/gnome/shortcutsUi.js:211
 msgid "Press the new keys – Esc cancels"
 msgstr "Neue Tasten drücken – Esc bricht ab"
 
-#: extension/gnome/shortcutsUi.js:289
+#: extension/gnome/shortcutsUi.js:213
 #, c-format
 msgid "Already used for: %s"
 msgstr "Schon belegt mit: %s"
 
-#: extension/gnome/shortcutsUi.js:294
+#: extension/gnome/shortcutsUi.js:216 extension/gnome/shortcutsUi.js:280
+#, c-format
+msgid "Instead of GNOME: %s"
+msgstr "Statt GNOME: %s"
+
+#: extension/gnome/shortcutsUi.js:218
 msgid "Click to record the keys"
 msgstr "Klicken, um die Tasten aufzunehmen"
+
+#: extension/gnome/shortcutsUi.js:234
+msgid "Keyboard shortcuts"
+msgstr "Tastenkürzel"
+
+#: extension/gnome/shortcutsUi.js:235
+msgid "If GNOME uses the same keys, Quick Actions takes them over while it is on and gives them back afterwards."
+msgstr "Belegt GNOME dieselben Tasten, übernimmt Quick Actions sie, solange es eingeschaltet ist, und gibt sie danach zurück."
+
+#: extension/gnome/shortcutsUi.js:257
+#, c-format
+msgid "Open %s"
+msgstr "%s öffnen"
+
+#: extension/gnome/shortcutsUi.js:260
+#, c-format
+msgid "Run %s"
+msgstr "%s ausführen"
+
+#: extension/gnome/shortcutsUi.js:286
+msgid "Remove"
+msgstr "Entfernen"

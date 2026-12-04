@@ -4,6 +4,16 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 2026-12-04
+
+### Added
+
+- Keyboard shortcuts for steps of other extensions' adjust actions: up or down by 10 %, e.g.
+  "Brightness in Living room: up" from Home Bar (stored as `Provider/id@+10`).
+- More actions from the author's other extensions: Home Bar (menu, rooms, favorites, scenes,
+  scripts, brightness – also as swipes), Quick Run (popup, web search, shell, emoji), Emoji
+  Everywhere (on/off, on/off in the active app), Framework Port Advisor (show the advisor).
+
 ## [0.3.0] - 2026-12-04
 
 ### Changed
@@ -48,6 +58,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - One-time import of the gestures of Touchpad Gesture Customization.
 - English and German, language selectable in the preferences.
 
+[0.4.0]: https://github.com/AlexSchmitz222/quick-actions/releases/tag/v0.4.0
 [0.3.0]: https://github.com/AlexSchmitz222/quick-actions/releases/tag/v0.3.0
 [0.2.0]: https://github.com/AlexSchmitz222/quick-actions/releases/tag/v0.2.0
 [0.1.0]: https://github.com/AlexSchmitz222/quick-actions/releases/tag/v0.1.0

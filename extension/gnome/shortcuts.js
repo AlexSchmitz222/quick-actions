@@ -124,6 +124,9 @@ export class Shortcuts {
             case 'provider':
                 this._providers.activate(action.provider, action.id);
                 break;
+            case 'provider-step':
+                this._providers.adjust(action.provider, action.id, action.percent / 100);
+                break;
             }
         } catch (e) {
             console.warn(`[quick-actions] ${value}: ${e.message}`);

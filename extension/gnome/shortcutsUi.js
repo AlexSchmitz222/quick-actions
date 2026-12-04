@@ -258,7 +258,8 @@ export class ShortcutList {
         }
         case 'command':
             return _('Run %s').replace('%s', () => action.command);
-        case 'provider': {
+        case 'provider':
+        case 'provider-step': {
             const choice = this._offered.shortcutChoices.find(c => c.value === value);
             return choice ? `${choice.label} (${choice.provider})`
                 : _('%s (not available)').replace('%s', () => `${action.id} – ${action.provider}`);

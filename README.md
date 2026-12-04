@@ -75,6 +75,9 @@ when it plays on another device. The first time GNOME asks whether the
 Extensions app may inhibit shortcuts while recording – allow it, otherwise combinations GNOME
 already uses run instead of being recorded. Click a shortcut to change it.
 
+Actions of other extensions that change a value (e.g. the brightness of a room in Home Bar)
+can be put on keys too, as a step of 10 % up or down.
+
 **Swipes:** pick an action for each swipe.
 The defaults: three fingers left/right switch workspaces, up/down open the overview; four
 fingers left/right change the brightness, up/down the volume. When Touchpad Gesture

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 
 import {
     SHORTCUT_ACTION, findConflicts, freedEntry, normalizeAccel, parseFreed, parseShortcutAction,
-    readShortcuts, shortcutChoices, withAccels, withoutAccels,
+    readShortcuts, shortcutChoices, stepValue, withAccels, withoutAccels,
 } from '../extension/core/shortcuts.js';
 
 test('normalizeAccel: order, spelling and case of modifiers and letters', () => {
@@ -47,15 +47,25 @@ test('readShortcuts drops malformed entries and repeated combinations', () => {
     assert.deepEqual(readShortcuts(null), []);
 });
 
-test('shortcutChoices lists activate actions only', () => {
+test('shortcutChoices: activate actions, steps of adjust actions except volume', () => {
     const providers = new Map([
         ['MediaDeck', [{id: 'volume', kind: 'adjust', label: 'Volume'}, {id: 'play-pause', kind: 'activate', label: 'Play or pause'}]],
-        ['HomeBar', [{id: 'scene', kind: 'activate', label: 'Evening'}]],
+        ['HomeBar', [{id: 'run:scene.evening', kind: 'activate', label: 'Evening'},
+            {id: 'room-brightness:living', kind: 'adjust', label: 'Brightness in Living room'}]],
     ]);
     assert.deepEqual(shortcutChoices(providers), [
         {value: 'MediaDeck/play-pause', label: 'Play or pause', provider: 'MediaDeck'},
-        {value: 'HomeBar/scene', label: 'Evening', provider: 'HomeBar'},
+        {value: 'HomeBar/run:scene.evening', label: 'Evening', provider: 'HomeBar'},
+        {value: 'HomeBar/room-brightness:living@+10', label: 'Brightness in Living room: up', provider: 'HomeBar'},
+        {value: 'HomeBar/room-brightness:living@-10', label: 'Brightness in Living room: down', provider: 'HomeBar'},
     ]);
+});
+
+test('parseShortcutAction: steps of adjust actions', () => {
+    assert.deepEqual(parseShortcutAction('HomeBar/room-brightness:living@-10'),
+        {type: 'provider-step', provider: 'HomeBar', id: 'room-brightness:living', percent: -10});
+    assert.deepEqual(parseShortcutAction('HomeBar/odd@id'), {type: 'provider', provider: 'HomeBar', id: 'odd@id'});
+    assert.equal(stepValue('HomeBar', 'brightness:light.sofa', 10), 'HomeBar/brightness:light.sofa@+10');
 });
 
 test('findConflicts finds GNOME shortcuts with the same combination', () => {

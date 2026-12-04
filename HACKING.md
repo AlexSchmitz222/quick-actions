@@ -93,8 +93,18 @@ where a path can be exported only once and every bus name leads to the same conn
 - Emit `ActionsChanged` on the provider's own path; consumers tell providers apart by path.
 - Make the export optional: if it fails, log it and keep the rest of the extension working.
 
-Providers: Media Deck (`volume`; `play-pause`, `next`, `previous`, `open-popup`). Planned:
-Home Bar.
+- Keyboard shortcuts can also take a step of an `adjust` action (`Provider/id@+10` /
+  `@-10`, see `core/shortcuts.js`); `volume` is left to the volume keys.
+
+Providers (all use the same generic `gnome/actions.js`):
+
+| Provider | Actions |
+|---|---|
+| `MediaDeck` | `volume` (adjust); `play-pause`, `next`, `previous`, `open-popup` |
+| `HomeBar` | `open-menu`, `room:<area>`, `toggle:<entity>`, `run:<scene/script>`; `room-brightness:<area>`, `brightness:<light>` (adjust) |
+| `QuickRun` | `open-popup`, `web-search`, `run-command`, `emoji` |
+| `EmojiEverywhere` | `toggle`, `toggle-app` |
+| `FrameworkPortAdvisor` | `open-menu` |
 
 ## Releases
 

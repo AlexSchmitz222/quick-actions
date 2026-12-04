@@ -5,10 +5,14 @@
 //
 // A shortcut is a pair [accelerator, action]. Accelerators use the GTK notation
 // ('<Shift><Super>s'). Actions are a built-in id (SHORTCUT_ACTION), 'app:<desktop id>',
-// 'command:<command line>' or an activate action of another extension ('Provider/id').
+// 'command:<command line>', an activate action of another extension ('Provider/id') or a step
+// of one of its adjust actions ('Provider/id@+10': 10 % up, '@-10': down).
 
-import {N_} from './i18n.js';
-import {KIND_ACTIVATE, parseProviderAction, providerActionId} from './actions.js';
+import {N_, _} from './i18n.js';
+import {KIND_ACTIVATE, KIND_ADJUST, PROVIDER_VOLUME, parseProviderAction, providerActionId} from './actions.js';
+
+/** Step of an adjust action on a key press, in percent of the whole range. */
+export const ADJUST_STEP = 10;
 
 export const SHORTCUT_ACTION = Object.freeze({
     SCREENSHOT_UI: 'screenshot-ui',
@@ -50,22 +54,38 @@ export function parseShortcutAction(value) {
         return command ? {type: 'command', command} : null;
     }
     const provider = parseProviderAction(value);
-    return provider ? {type: 'provider', ...provider} : null;
+    if (!provider)
+        return null;
+    const step = /^(.+)@([+-]\d{1,3})$/.exec(provider.id);
+    if (step)
+        return {type: 'provider-step', provider: provider.provider, id: step[1], percent: Number(step[2])};
+    return {type: 'provider', ...provider};
 }
+
+/** Stored value for a step of an adjust action: 'HomeBar/brightness:light.sofa@+10'. */
+export const stepValue = (provider, id, percent) =>
+    `${providerActionId(provider, id)}@${percent > 0 ? '+' : ''}${percent}`;
 
 /** Label of a built-in shortcut action (untranslated source string), or null. */
 export const builtinShortcutLabel = id => BUILTIN_SHORTCUT_ACTIONS.find(a => a.id === id)?.label ?? null;
 
 /**
- * Choices for shortcuts from all providers: their activate actions.
- * providers: Map name → [{id, kind, label}]. Result: [{value, label, provider}].
+ * Choices for shortcuts from all providers: their activate actions, and for adjust actions a
+ * step up and a step down (not for the well-known `volume`: the volume keys do that).
+ * providers: Map name → [{id, kind, label}]. Result: [{value, label, provider}], labels translated.
  */
 export function shortcutChoices(providers) {
     const choices = [];
     for (const [provider, actions] of providers) {
         for (const action of actions) {
-            if (action.kind === KIND_ACTIVATE)
+            if (action.kind === KIND_ACTIVATE) {
                 choices.push({value: providerActionId(provider, action.id), label: action.label, provider});
+            } else if (action.kind === KIND_ADJUST && action.id !== PROVIDER_VOLUME) {
+                choices.push({value: stepValue(provider, action.id, ADJUST_STEP),
+                    label: _('%s: up').replace('%s', () => action.label), provider});
+                choices.push({value: stepValue(provider, action.id, -ADJUST_STEP),
+                    label: _('%s: down').replace('%s', () => action.label), provider});
+            }
         }
     }
     return choices;
