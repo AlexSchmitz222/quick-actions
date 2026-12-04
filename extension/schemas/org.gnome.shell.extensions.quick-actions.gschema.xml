@@ -22,6 +22,26 @@
       <summary>Four-finger swipe up or down</summary>
       <description>none, overview, volume, brightness, or a provider action "Provider/id".</description>
     </key>
+    <key name="tap-3" type="s">
+      <default>''</default>
+      <summary>Three-finger tap</summary>
+      <description>Empty: nothing; otherwise an action like those of the shortcuts.</description>
+    </key>
+    <key name="hold-3" type="s">
+      <default>''</default>
+      <summary>Three-finger hold</summary>
+      <description>Empty: nothing; otherwise an action like those of the shortcuts.</description>
+    </key>
+    <key name="tap-4" type="s">
+      <default>''</default>
+      <summary>Four-finger tap</summary>
+      <description>Empty: nothing; otherwise an action like those of the shortcuts.</description>
+    </key>
+    <key name="hold-4" type="s">
+      <default>''</default>
+      <summary>Four-finger hold</summary>
+      <description>Empty: nothing; otherwise an action like those of the shortcuts.</description>
+    </key>
     <key name="shortcuts" type="a(ss)">
       <default><![CDATA[[('<Shift><Super>s', 'screenshot-ui')]]]></default>
       <summary>Keyboard shortcuts</summary>

@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 //
 // Quick Actions – the keyboard shortcuts in the preferences window (libadwaita): a list of
-// shortcuts and a dialog to add or change one (record the keys, choose the action).
+// shortcuts and a dialog to add or change one (record the keys, choose the action). The same
+// dialog, without keys, chooses the action of a tap or hold with three or four fingers.
 
 import Adw from 'gi://Adw';
 import Gdk from 'gi://Gdk';
@@ -44,9 +45,13 @@ function gnomeUse(settings, accel, bindings) {
     return found ? bindingSummary(found.schema, found.key) : null;
 }
 
-/** Dialog to record the keys and choose the action of one shortcut. */
+/**
+ * Dialog to record the keys and choose the action of one shortcut.
+ * With `title` (a touch gesture) there are no keys, only the action.
+ */
 class ShortcutDialog {
-    constructor(owner, shortcut, onSave, others) {
+    constructor(owner, shortcut, onSave, others, title = null) {
+        this._withKeys = !title;
         this._owner = owner;
         this._settings = owner._settings;
         this._others = others;
@@ -66,7 +71,7 @@ class ShortcutDialog {
             this._choices.push({kind: 'value', value: stored, label: owner.label(stored)});
 
         this.dialog = new Adw.Dialog({
-            title: shortcut ? _('Change shortcut') : _('Add shortcut'),
+            title: title ?? (shortcut ? _('Change shortcut') : _('Add shortcut')),
             content_width: 480,
         });
         const header = new Adw.HeaderBar({show_start_title_buttons: false, show_end_title_buttons: false});
@@ -87,7 +92,8 @@ class ShortcutDialog {
         this._keysRow = new Adw.ActionRow({title: _('Keys'), activatable: true});
         this._keysRow.add_suffix(this._keysLabel);
         this._keysRow.connect('activated', () => this._record(!this._recording));
-        group.add(this._keysRow);
+        if (this._withKeys)
+            group.add(this._keysRow);
 
         this._actionRow = new Adw.ComboRow({
             title: _('Action'),
@@ -130,7 +136,7 @@ class ShortcutDialog {
         this.dialog.add_controller(keys);
         this.dialog.connect('closed', () => this._record(false));
         this._update();
-        this._recordFirst = !shortcut;
+        this._recordFirst = this._withKeys && !shortcut;
     }
 
     present(parent) {
@@ -156,6 +162,8 @@ class ShortcutDialog {
 
     /** Recording: the next key combination becomes the shortcut. */
     _record(on) {
+        if (!this._withKeys)
+            return;
         this._recording = on;
         this._hint = null;
         // let combinations through that GNOME (or Quick Actions) would act on otherwise
@@ -218,7 +226,8 @@ class ShortcutDialog {
             subtitle = _('Click to record the keys');
         this._keysRow.subtitle = GLib.markup_escape_text(subtitle, -1);
 
-        this._save.sensitive = !this._recording && Boolean(key) && !twin && parseShortcutAction(this._value()) !== null;
+        const keysOk = !this._withKeys || (Boolean(key) && !twin);
+        this._save.sensitive = !this._recording && keysOk && parseShortcutAction(this._value()) !== null;
     }
 }
 
@@ -230,6 +239,7 @@ export class ShortcutList {
         this._offered = offered;
         this._apps = null;
         this._rows = [];
+        this._touchRows = [];
         this.group = new Adw.PreferencesGroup({
             title: _('Keyboard shortcuts'),
             description: _('If GNOME uses the same keys, Quick Actions takes them over while it is on and gives them back afterwards.'),
@@ -269,6 +279,7 @@ export class ShortcutList {
     }
 
     refresh() {
+        this._touchRows.forEach(r => r.refresh());
         this._rows.forEach(r => this.group.remove(r));
         this._rows = [];
         const bindings = gnomeBindings();
@@ -293,6 +304,34 @@ export class ShortcutList {
             this.group.add(this._addRow);
             this._rows.push(row);
         });
+    }
+
+    /** Row for a tap or hold (string setting `key`); kept up to date with the offered actions. */
+    touchRow(key, title) {
+        const row = new Adw.ActionRow({title, activatable: true});
+        const clear = new Gtk.Button({
+            icon_name: 'edit-clear-symbolic', valign: Gtk.Align.CENTER, css_classes: ['flat'],
+            tooltip_text: _('Remove'),
+        });
+        clear.connect('clicked', () => this._settings.set_string(key, ''));
+        row.add_suffix(clear);
+        row.add_suffix(new Gtk.Image({icon_name: 'go-next-symbolic'}));
+        row.refresh = () => {
+            const value = this._settings.get_string(key);
+            const set = parseShortcutAction(value) !== null;
+            row.subtitle = GLib.markup_escape_text(set ? this.label(value) : _('Nothing'), -1);
+            clear.visible = set;
+        };
+        row.connect('activated', () => {
+            const value = this._settings.get_string(key);
+            const current = parseShortcutAction(value) ? {accel: '', action: value} : null;
+            new ShortcutDialog(this, current, ({action}) => this._settings.set_string(key, action), [], title)
+                .present(this._window);
+        });
+        this._settings.connect(`changed::${key}`, () => row.refresh());
+        this._touchRows.push(row);
+        row.refresh();
+        return row;
     }
 
     _edit(index) {

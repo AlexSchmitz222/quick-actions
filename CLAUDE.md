@@ -14,5 +14,9 @@ Development notes are in [HACKING.md](HACKING.md).
 - Integrations only through the D-Bus interface `io.github.alexschmitz222.Actions1`
   (HACKING.md); never import or call other extensions directly. Media Deck provides `volume`.
 - Providers so far: Media Deck, Home Bar, Quick Run, Emoji Everywhere, Framework Port
-  Advisor (table in HACKING.md). Planned next: tap/hold gestures. (media: play/pause, next/previous track where the music
-  plays), Home Bar actions (dim lights, scenes), custom commands.
+  Advisor (table in HACKING.md).
+- Tap and hold gestures (0.5.0) are built on libinput's hold gesture, because quick taps are
+  clicks before GNOME sees them (HACKING.md "Taps and holds"). Not yet checked on the real
+  touchpad – the nested shell has none; ask the user how they feel before tuning `HOLD_MS`.
+- GitHub: https://github.com/AlexSchmitz222/quick-actions (remote over HTTPS, as the other
+  extensions; the user pushes).

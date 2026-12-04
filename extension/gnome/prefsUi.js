@@ -10,6 +10,7 @@ import {_} from '../core/i18n.js';
 import {BUILTIN_ACTIONS, FINGERS, HORIZONTAL, SLOTS, allowedIn} from '../core/gestures.js';
 import {parseProviderAction, swipeChoices} from '../core/actions.js';
 import {shortcutChoices} from '../core/shortcuts.js';
+import {HOLD_MS} from '../core/taps.js';
 import {LANGUAGE_NAMES, applyLanguage, availableLanguages} from './language.js';
 import {oldExtensionEnabled} from './migrate.js';
 import {Providers} from './providers.js';
@@ -101,8 +102,18 @@ export function buildPreferences(window, settings, ext) {
     page.add(shortcuts.group);
 
     const groupTitles = {3: _('Three fingers'), 4: _('Four fingers')};
+    const touchTitles = {
+        3: [_('Tap with three fingers'), _('Hold three fingers')],
+        4: [_('Tap with four fingers'), _('Hold four fingers')],
+    };
+    const seconds = (HOLD_MS / 1000).toLocaleString();
     for (const fingers of FINGERS) {
-        const group = new Adw.PreferencesGroup({title: groupTitles[fingers]});
+        const group = new Adw.PreferencesGroup({
+            title: groupTitles[fingers],
+            description: fingers === FINGERS[0]
+                ? _('Tap: let the fingers rest for a moment, then lift them – a quick tap stays a click. Hold: keep them still for %s s.').replace('%s', () => seconds)
+                : '',
+        });
         for (const slot of SLOTS.filter(s => s.fingers === fingers)) {
             const title = slot.orientation === HORIZONTAL ? _('Swipe left or right') : _('Swipe up or down');
             const row = new ChoiceRow(settings, slot.key, title,
@@ -110,6 +121,9 @@ export function buildPreferences(window, settings, ext) {
             rows.push(row);
             group.add(row.row);
         }
+        const [tapTitle, holdTitle] = touchTitles[fingers];
+        group.add(shortcuts.touchRow(`tap-${fingers}`, tapTitle));
+        group.add(shortcuts.touchRow(`hold-${fingers}`, holdTitle));
         page.add(group);
     }
 

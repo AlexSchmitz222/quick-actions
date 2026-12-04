@@ -1,11 +1,11 @@
 {
     "uuid": "quick-actions@alexschmitz222.github.io",
     "name": "Quick Actions",
-    "description": "Keyboard shortcuts and touchpad swipes in one place. Shortcuts open GNOME's screenshot or recording UI, lock the screen, open the overview, start an app or a command – Super+Shift+S takes a screenshot like on Windows; GNOME shortcuts with the same keys are taken over and given back when the extension is turned off. Three- and four-finger swipes switch workspaces, open the overview, or change the volume or the screen brightness. The volume swipe follows the music: with Media Deck it changes the volume of the device Spotify Connect or Home Bar plays on. Other extensions can offer further actions over D-Bus.",
+    "description": "Keyboard shortcuts and touchpad swipes in one place. Shortcuts open GNOME's screenshot or recording UI, lock the screen, open the overview, start an app or a command – Super+Shift+S takes a screenshot like on Windows; GNOME shortcuts with the same keys are taken over and given back when the extension is turned off. Three- and four-finger swipes switch workspaces, open the overview, or change the volume or the screen brightness. Taps and holds with three or four fingers run any action a shortcut can. The volume swipe follows the music: with Media Deck it changes the volume of the device Spotify Connect or Home Bar plays on. Other extensions can offer further actions over D-Bus.",
     "shell-version": [
         "50"
     ],
-    "version-name": "0.4.0",
+    "version-name": "0.5.0",
     "settings-schema": "org.gnome.shell.extensions.quick-actions",
     "gettext-domain": "quick-actions@alexschmitz222.github.io",
     "url": "https://github.com/AlexSchmitz222/quick-actions"

@@ -6,8 +6,10 @@
 |---|---|---|
 | `extension/core/gestures.js` | Gesture slots, built-in actions, `SwipeRecognizer`, value changes | **No** |
 | `extension/core/shortcuts.js` | Shortcut actions, accelerators, conflicts with GNOME's shortcuts | **No** |
+| `extension/core/taps.js` | Tap and hold slots, `TouchRecognizer` | **No** |
 | `extension/core/actions.js` | Actions1 protocol helpers, import from Touchpad Gesture Customization | **No** |
 | `extension/gnome/touchpad.js` | `FingerSwipe`: Clutter touchpad events → begin/update/end | Yes |
+| `extension/gnome/taps.js` | `TouchGestures`: Clutter hold events → tap/hold actions | Yes |
 | `extension/gnome/shellTrackers.js` | GNOME's workspace/overview/app-grid swipes with chosen fingers | Yes |
 | `extension/gnome/adjust.js` | Volume, brightness and provider actions along a swipe | Yes |
 | `extension/gnome/shortcuts.js` | Grabbing key combinations, running shortcut actions | Yes |
@@ -31,6 +33,27 @@ so GNOME's trackers never see them.
 
 A nested shell gets no touchpad swipes. `QUICK_ACTIONS_DEBUG=volume tools/devshell.sh`
 plays a volume swipe after 10 s; real swipes need a real session.
+
+## Taps and holds
+
+libinput has no tap gesture for GNOME: quick taps (under ~180 ms) with one to three fingers
+become clicks (tap to click), a quick four-finger tap produces nothing. What reaches GNOME
+Shell is libinput's *hold* gesture (`Clutter.EventType.TOUCHPAD_HOLD`): it begins when
+three or more fingers rest without moving for ~180 ms, ends when they are lifted and is
+cancelled when they move (then a swipe follows). `TouchGestures` (gnome/taps.js) watches
+these events in the capture phase on the stage without consuming them, and
+`TouchRecognizer` (core/taps.js) decides:
+
+- **tap**: the hold ends (not cancelled) less than `HOLD_MS` (500 ms) after it began
+- **hold**: a timer started at the begin fires after `HOLD_MS` while the fingers still rest;
+  lifting them afterwards does nothing
+
+The slots `tap-3`, `hold-3`, `tap-4`, `hold-4` store an action in the shortcut notation (or
+`''`) and run through `Shortcuts.run()`. In the preferences each finger group has a row per
+slot; it opens the shortcut dialog without the keys row.
+
+A nested shell gets no touchpad events; `QUICK_ACTIONS_DEBUG=tap-3 tools/devshell.sh` runs
+what `tap-3` is assigned after 10 s.
 
 ## Keyboard shortcuts
 

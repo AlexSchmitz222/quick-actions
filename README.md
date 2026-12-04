@@ -1,9 +1,10 @@
 # Quick Actions
 
-A GNOME Shell extension for keyboard shortcuts and touchpad swipes in one place. Shortcuts
+A GNOME Shell extension for keyboard shortcuts and touchpad gestures in one place. Shortcuts
 open GNOME's screenshot UI (Super+Shift+S, as on Windows), lock the screen, start apps or
 commands; three- and four-finger swipes switch workspaces, open the overview and app grid,
-change the volume or the screen brightness. The volume swipe follows the music – together with
+change the volume or the screen brightness; taps and holds with three or four fingers run
+any action a shortcut can. The volume swipe follows the music – together with
 [Media Deck](https://github.com/AlexSchmitz222/media-deck) it changes the volume of the
 device Spotify Connect or Home Bar plays on. Other extensions can offer further actions over
 D-Bus.
@@ -19,7 +20,9 @@ D-Bus.
 - One place for shortcuts: when GNOME uses the same keys, Quick Actions takes them over while
   it is on and gives them back when it is turned off; the preferences show what GNOME used
   them for
-- Four gestures to assign: three and four fingers, each left/right and up/down
+- Four swipes to assign: three and four fingers, each left/right and up/down
+- Tap and hold with three or four fingers: any action a shortcut can run (screenshot, app,
+  command, play/pause with Media Deck, a Home Bar scene …)
 - Built-in actions: switch workspaces (left/right), overview and app grid (up/down),
   volume, screen brightness, nothing
 - GNOME's own animations for workspaces and the overview, with the finger count you choose
@@ -84,9 +87,15 @@ fingers left/right change the brightness, up/down the volume. When Touchpad Gest
 Customization was installed, its gestures are taken over once instead (those without an
 equivalent here are left at the default and listed in the log).
 
+**Tap and hold:** below the swipes of each finger count. Click a row to choose the action,
+the clear button removes it. A *tap* means letting the fingers rest for a moment (about a
+quarter of a second) and lifting them; a quicker tap stays a click, as before (three fingers:
+middle click). *Hold* fires when the fingers stay still for half a second. Moving the fingers
+turns either into a swipe.
+
 ## Data and privacy
 
-Quick Actions works only locally. It reads touchpad swipes and its own key combinations in
+Quick Actions works only locally. It reads touchpad gestures and its own key combinations in
 GNOME Shell and talks to other extensions over the session D-Bus. Taking over a GNOME
 shortcut changes GNOME's own keyboard settings until the extension is turned off. It sends nothing over the network and stores nothing
 besides its settings.
@@ -99,8 +108,12 @@ besides its settings.
   part of GNOME's own swipe handling (as Touchpad Gesture Customization does). These are
   private parts of GNOME Shell, checked for GNOME 50; if one is missing, it is left as it is
   and a warning is logged.
-- Window switching, pinch and tap gestures of Touchpad Gesture Customization are not part of
+- Window switching and pinch gestures of Touchpad Gesture Customization are not part of
   this version.
+- Quick taps with three or four fingers cannot be used: libinput turns them into clicks (or
+  nothing, with four fingers) before GNOME sees a gesture. Taps here are short rests.
+- Taps and holds rely on libinput's hold gesture; the nested test shell has no touchpad, so
+  they were checked there only with the development hook.
 - Single keys cannot be remapped (e.g. Caps Lock → Ctrl); that is not possible from an
   extension under Wayland.
 - GNOME's own custom shortcuts (Settings → Keyboard → Custom Shortcuts) are not taken over;
@@ -118,12 +131,12 @@ name to `LANGUAGE_NAMES` in `extension/gnome/language.js` and run `tools/build.s
 
 ```
 extension/
-  core/      gesture slots, swipe recognition, value changes, shortcuts and accelerators,
+  core/      gesture slots, swipe recognition, taps and holds, value changes, shortcuts and accelerators,
              the Actions1 protocol and the settings import – plain ES modules without GNOME
              imports, tested with node
-  gnome/     GNOME adapters: touchpad events, GNOME's swipe trackers, volume/brightness,
+  gnome/     GNOME adapters: touchpad events (swipes, holds), GNOME's swipe trackers, volume/brightness,
              key grabs and GNOME's shortcuts, D-Bus providers, preferences
-tests/       node tests for core/; tests/gnome/ gjs smoke test of the preferences
+tests/       node tests for core/; tests/gnome/ gjs tests of the preferences
 tools/       build, translations, conventions check, test shell
 ```
 
