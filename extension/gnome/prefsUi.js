@@ -45,7 +45,8 @@ class ChoiceRow {
             if (choice && choice.value !== settings.get_string(key))
                 settings.set_string(key, choice.value);
         });
-        settings.connect(`changed::${key}`, () => this.refresh());
+        const id = settings.connect(`changed::${key}`, () => this.refresh());
+        this.row.connect('destroy', () => settings.disconnect(id));
         this.refresh();
     }
 

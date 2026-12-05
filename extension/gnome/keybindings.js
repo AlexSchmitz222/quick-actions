@@ -75,8 +75,18 @@ export class TakenOver {
         for (const [id, accels] of byKey) {
             const [schemaId, key] = id.split('|');
             const gnome = this._gnomeSettings(schemaId);
-            if (gnome?.settings_schema.has_key(key))
-                gnome.set_strv(key, change(gnome.get_strv(key), accels));
+            if (!gnome?.settings_schema.has_key(key))
+                continue;
+            const current = gnome.get_strv(key);
+            const next = change(current, accels);
+            if (JSON.stringify(next) === JSON.stringify(current))
+                continue;
+            // Back to GNOME's default: remove our value instead of writing the default
+            // as a customised one (Settings would show it as changed)
+            if (JSON.stringify(next) === JSON.stringify(gnome.get_default_value(key).deepUnpack()))
+                gnome.reset(key);
+            else
+                gnome.set_strv(key, next);
         }
     }
 

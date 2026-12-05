@@ -253,7 +253,8 @@ export class ShortcutList {
         this._addRow = new Adw.ButtonRow({title: _('Add shortcut'), start_icon_name: iconName('list-add-symbolic')});
         this._addRow.connect('activated', () => this._edit(null));
         this.group.add(this._addRow);
-        settings.connect('changed::shortcuts', () => this.refresh());
+        const id = settings.connect('changed::shortcuts', () => this.refresh());
+        this.group.connect('destroy', () => settings.disconnect(id));
         this.refresh();
     }
 
@@ -334,7 +335,8 @@ export class ShortcutList {
             new ShortcutDialog(this, current, ({action}) => this._settings.set_string(key, action), [], title)
                 .present(this._window);
         });
-        this._settings.connect(`changed::${key}`, () => row.refresh());
+        const id = this._settings.connect(`changed::${key}`, () => row.refresh());
+        row.connect('destroy', () => this._settings.disconnect(id));
         this._touchRows.push(row);
         row.refresh();
         return row;

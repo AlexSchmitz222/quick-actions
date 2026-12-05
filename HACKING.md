@@ -18,6 +18,9 @@
 | `extension/gnome/migrate.js` | One-time settings import | Yes |
 | `extension/gnome/prefsUi.js` | Preferences window | Yes |
 | `extension/gnome/shortcutsUi.js` | Shortcut list and the dialog to record one | Yes |
+| `extension/gnome/icons.js` | Bundled MDI icons, resolves GNOME icon names (shared file) | Yes |
+| `extension/gnome/prefsCommon.js` | Shared preferences frame: header, pages, language group (shared file) | Yes |
+| `extension/gnome/language.js` | System language or the own `.mo` catalog | Yes |
 | `extension/gnome/debug.js` | Development only: presses keys on a virtual keyboard | Yes |
 
 ## How GNOME's swipes are taken over

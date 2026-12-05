@@ -47,7 +47,7 @@ It replaces Touchpad Gesture Customization – do not run both, they react to th
 Download the newest ZIP from [`releases/`](releases/) (or clone the repository) and run:
 
 ```bash
-gnome-extensions install --force releases/quick-actions@alexschmitz222.github.io-v0.6.2.shell-extension.zip
+gnome-extensions install --force releases/quick-actions@alexschmitz222.github.io-v0.6.3.shell-extension.zip
 gnome-extensions disable touchpad-gesture-customization@coooolapps.com   # if you used it
 ```
 
