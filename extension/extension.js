@@ -23,12 +23,14 @@ import {Shortcuts} from './gnome/shortcuts.js';
 import {TouchGestures} from './gnome/taps.js';
 import {pressAccel} from './gnome/debug.js';
 import {importOnce, oldExtensionEnabled} from './gnome/migrate.js';
+import {setIconsDir} from './gnome/icons.js';
 
 const SLOT_KEYS = new Set(SLOTS.map(s => s.key));
 const TOUCH_KEYS = new Set(TOUCH_SLOTS.map(s => s.key));
 
 export default class QuickActionsExtension extends Extension {
     enable() {
+        setIconsDir(this.dir.get_child('icons'), 'quick-actions');
         this._settings = this.getSettings();
         applyLanguage(this, this._settings.get_string('language'));
         importOnce(this._settings);
@@ -108,5 +110,6 @@ export default class QuickActionsExtension extends Extension {
         this._providers = null;
         this._settings = null;
         setTranslator();
+        setIconsDir(null);
     }
 }

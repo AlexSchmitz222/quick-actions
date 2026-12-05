@@ -22,3 +22,8 @@ Development notes are in [HACKING.md](HACKING.md).
   extensions; the user pushes).
 - Logo: `docs/logo.svg` (Material Design Icons "gesture-tap", Apache-2.0). No header row –
   Quick Actions has no popup of its own.
+- All own icons, including former GNOME theme symbols, are bundled MDI files
+  (`extension/icons/<prefix>-<name>-symbolic.svg`), resolved by `gnome/icons.js`; the
+  preferences use the shared frame `gnome/prefsCommon.js` (header with logo, name and
+  version; "General" first; language last). Both are shared files – see the global
+  CLAUDE.md "Einstellungsfenster". Since 0.6.0.

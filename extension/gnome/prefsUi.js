@@ -11,7 +11,9 @@ import {BUILTIN_ACTIONS, FINGERS, HORIZONTAL, SLOTS, allowedIn} from '../core/ge
 import {parseProviderAction, swipeChoices} from '../core/actions.js';
 import {shortcutChoices} from '../core/shortcuts.js';
 import {HOLD_MS} from '../core/taps.js';
-import {LANGUAGE_NAMES, applyLanguage, availableLanguages} from './language.js';
+import {applyLanguage} from './language.js';
+import {iconName} from './icons.js';
+import {addLanguageGroup, addPage, preparePreferences} from './prefsCommon.js';
 import {oldExtensionEnabled} from './migrate.js';
 import {Providers} from './providers.js';
 import {ShortcutList} from './shortcutsUi.js';
@@ -63,16 +65,15 @@ class ChoiceRow {
  */
 export function buildPreferences(window, settings, ext) {
     applyLanguage(ext, settings.get_string('language'));
-    window.set_default_size(600, 760);
-    const page = new Adw.PreferencesPage({title: _('Actions'), icon_name: 'input-keyboard-symbolic'});
-    window.add(page);
+    preparePreferences(window, ext, 'quick-actions');
+    const page = addPage(window, ext, _('General'), 'preferences-system-symbolic');
 
     if (oldExtensionEnabled()) {
         const warning = new Adw.PreferencesGroup();
         warning.add(new Adw.ActionRow({
             title: _('Touchpad Gesture Customization is still on'),
             subtitle: _('Both extensions react to the same swipes. Turn it off in the Extensions app.'),
-            icon_name: 'dialog-warning-symbolic',
+            icon_name: iconName('dialog-warning-symbolic'),
         }));
         page.add(warning);
     }
@@ -147,12 +148,5 @@ export function buildPreferences(window, settings, ext) {
     adjust.add(invert);
     page.add(adjust);
 
-    const language = new Adw.PreferencesGroup({title: _('Language')});
-    const languageRow = new ChoiceRow(settings, 'language', _('Language'), () => [
-        {value: '', label: _('System language')},
-        ...availableLanguages(ext).map(code => ({value: code, label: LANGUAGE_NAMES[code] ?? code})),
-    ]);
-    languageRow.row.subtitle = _('Applies when the window is opened again');
-    language.add(languageRow.row);
-    page.add(language);
+    addLanguageGroup(page, settings, ext);
 }

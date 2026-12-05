@@ -5,7 +5,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: extension/core/gestures.js:39 extension/gnome/shortcutsUi.js:322
+#: extension/core/gestures.js:39 extension/gnome/shortcutsUi.js:323
 msgid "Nothing"
 msgstr ""
 
@@ -59,180 +59,185 @@ msgstr ""
 msgid "%s: down"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:26 extension/gnome/shortcutsUi.js:275
+#: extension/gnome/prefsCommon.js:38
+#, c-format
+msgid "Version %s"
+msgstr ""
+
+#: extension/gnome/prefsCommon.js:64
+msgid "System language"
+msgstr ""
+
+#: extension/gnome/prefsCommon.js:68 extension/gnome/prefsCommon.js:84
+msgid "Language"
+msgstr ""
+
+#: extension/gnome/prefsCommon.js:69
+msgid "Applies to the extension immediately and to this window when it is reopened"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:28 extension/gnome/shortcutsUi.js:276
 #, c-format
 msgid "%s (not available)"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:67
-msgid "Actions"
-msgstr ""
-
-#: extension/gnome/prefsUi.js:73
-msgid "Touchpad Gesture Customization is still on"
+#: extension/gnome/prefsUi.js:69
+msgid "General"
 msgstr ""
 
 #: extension/gnome/prefsUi.js:74
+msgid "Touchpad Gesture Customization is still on"
+msgstr ""
+
+#: extension/gnome/prefsUi.js:75
 msgid "Both extensions react to the same swipes. Turn it off in the Extensions app."
 msgstr ""
 
-#: extension/gnome/prefsUi.js:104
+#: extension/gnome/prefsUi.js:105
 msgid "Three fingers"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:104
+#: extension/gnome/prefsUi.js:105
 msgid "Four fingers"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:106
+#: extension/gnome/prefsUi.js:107
 msgid "Tap with three fingers"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:106
+#: extension/gnome/prefsUi.js:107
 msgid "Hold three fingers"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:107
+#: extension/gnome/prefsUi.js:108
 msgid "Tap with four fingers"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:107
+#: extension/gnome/prefsUi.js:108
 msgid "Hold four fingers"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:114
+#: extension/gnome/prefsUi.js:115
 #, c-format
 msgid "Tap: let the fingers rest for a moment, then lift them – a quick tap stays a click. Hold: keep them still for %s s."
 msgstr ""
 
-#: extension/gnome/prefsUi.js:118
+#: extension/gnome/prefsUi.js:119
 msgid "Swipe left or right"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:118
+#: extension/gnome/prefsUi.js:119
 msgid "Swipe up or down"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:131
+#: extension/gnome/prefsUi.js:132
 msgid "Volume and brightness"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:132
+#: extension/gnome/prefsUi.js:133
 msgid "The volume swipe changes the volume where the music plays: with Media Deck also on another device, e.g. via Spotify Connect."
 msgstr ""
 
-#: extension/gnome/prefsUi.js:135
+#: extension/gnome/prefsUi.js:136
 msgid "Speed"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:136
+#: extension/gnome/prefsUi.js:137
 msgid "1: one swipe across the touchpad covers the whole range"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:143
+#: extension/gnome/prefsUi.js:144
 msgid "Reverse direction"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:144
+#: extension/gnome/prefsUi.js:145
 msgid "Off: up and right make it louder or brighter"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:150 extension/gnome/prefsUi.js:151
-msgid "Language"
-msgstr ""
-
-#: extension/gnome/prefsUi.js:152
-msgid "System language"
-msgstr ""
-
-#: extension/gnome/prefsUi.js:155
-msgid "Applies when the window is opened again"
-msgstr ""
-
-#: extension/gnome/shortcutsUi.js:64
+#: extension/gnome/shortcutsUi.js:65
 msgid "Open an app"
 msgstr ""
 
-#: extension/gnome/shortcutsUi.js:65
+#: extension/gnome/shortcutsUi.js:66
 msgid "Run a command"
 msgstr ""
 
-#: extension/gnome/shortcutsUi.js:74
+#: extension/gnome/shortcutsUi.js:75
 msgid "Change shortcut"
 msgstr ""
 
-#: extension/gnome/shortcutsUi.js:74 extension/gnome/shortcutsUi.js:247
+#: extension/gnome/shortcutsUi.js:75 extension/gnome/shortcutsUi.js:248
 msgid "Add shortcut"
 msgstr ""
 
-#: extension/gnome/shortcutsUi.js:78
+#: extension/gnome/shortcutsUi.js:79
 msgid "Cancel"
 msgstr ""
 
-#: extension/gnome/shortcutsUi.js:81
+#: extension/gnome/shortcutsUi.js:82
 msgid "Save"
 msgstr ""
 
-#: extension/gnome/shortcutsUi.js:90
+#: extension/gnome/shortcutsUi.js:91
 msgid "None"
 msgstr ""
 
-#: extension/gnome/shortcutsUi.js:92
+#: extension/gnome/shortcutsUi.js:93
 msgid "Keys"
 msgstr ""
 
-#: extension/gnome/shortcutsUi.js:99
+#: extension/gnome/shortcutsUi.js:100
 msgid "Action"
 msgstr ""
 
-#: extension/gnome/shortcutsUi.js:106
+#: extension/gnome/shortcutsUi.js:107
 msgid "App"
 msgstr ""
 
-#: extension/gnome/shortcutsUi.js:111
+#: extension/gnome/shortcutsUi.js:112
 msgid "Command"
 msgstr ""
 
-#: extension/gnome/shortcutsUi.js:192
+#: extension/gnome/shortcutsUi.js:193
 msgid "Use at least one of Super, Ctrl, Alt or Shift with this key"
 msgstr ""
 
-#: extension/gnome/shortcutsUi.js:219
+#: extension/gnome/shortcutsUi.js:220
 msgid "Press the new keys – Esc cancels"
 msgstr ""
 
-#: extension/gnome/shortcutsUi.js:221
+#: extension/gnome/shortcutsUi.js:222
 #, c-format
 msgid "Already used for: %s"
 msgstr ""
 
-#: extension/gnome/shortcutsUi.js:224 extension/gnome/shortcutsUi.js:291
+#: extension/gnome/shortcutsUi.js:225 extension/gnome/shortcutsUi.js:292
 #, c-format
 msgid "Instead of GNOME: %s"
 msgstr ""
 
-#: extension/gnome/shortcutsUi.js:226
+#: extension/gnome/shortcutsUi.js:227
 msgid "Click to record the keys"
 msgstr ""
 
-#: extension/gnome/shortcutsUi.js:244
+#: extension/gnome/shortcutsUi.js:245
 msgid "Keyboard shortcuts"
 msgstr ""
 
-#: extension/gnome/shortcutsUi.js:245
+#: extension/gnome/shortcutsUi.js:246
 msgid "If GNOME uses the same keys, Quick Actions takes them over while it is on and gives them back afterwards."
 msgstr ""
 
-#: extension/gnome/shortcutsUi.js:267
+#: extension/gnome/shortcutsUi.js:268
 #, c-format
 msgid "Open %s"
 msgstr ""
 
-#: extension/gnome/shortcutsUi.js:270
+#: extension/gnome/shortcutsUi.js:271
 #, c-format
 msgid "Run %s"
 msgstr ""
 
-#: extension/gnome/shortcutsUi.js:297 extension/gnome/shortcutsUi.js:314
+#: extension/gnome/shortcutsUi.js:298 extension/gnome/shortcutsUi.js:315
 msgid "Remove"
 msgstr ""

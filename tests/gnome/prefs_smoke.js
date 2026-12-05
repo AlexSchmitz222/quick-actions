@@ -10,7 +10,7 @@ import GLib from 'gi://GLib';
 import {buildPreferences} from '../../extension/gnome/prefsUi.js';
 
 // The only project-specific line: titles of pages and groups, in English
-const EXPECTED = 'Actions|Keyboard shortcuts|Three fingers|Four fingers|Volume and brightness|Language';
+const EXPECTED = 'General|Keyboard shortcuts|Three fingers|Four fingers|Volume and brightness|Language';
 
 const path = GLib.build_filenamev([GLib.get_current_dir(), 'extension']);
 const [, bytes] = GLib.file_get_contents(GLib.build_filenamev([path, 'metadata.json']));

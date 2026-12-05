@@ -15,6 +15,7 @@ import * as Volume from 'resource:///org/gnome/shell/ui/status/volume.js';
 import {ACTION, adjustDelta, adjustSlots, clampValue} from '../core/gestures.js';
 import {PROVIDER_VOLUME, parseProviderAction, volumeProviders} from '../core/actions.js';
 import {FingerSwipe, toClutter} from './touchpad.js';
+import {icon as namedIcon} from './icons.js';
 
 const OSD_INTERVAL_MS = 33;     // the OSD lags when updated more often than ~30 times a second
 const SEND_INTERVAL_MS = 50;    // changes for another extension are sent at most 20 times a second
@@ -60,7 +61,7 @@ class LocalVolume {
         this._osdAt = now;
         const label = control.lookup_device_from_stream(sink)?.get_description() ?? null;
         Main.osdWindowManager.showOne(global.display.get_current_monitor(),
-            Gio.Icon.new_for_string(volumeIcon(level)), label, level, limit);
+            namedIcon(volumeIcon(level)), label, level, limit);
     }
 
     end() {}

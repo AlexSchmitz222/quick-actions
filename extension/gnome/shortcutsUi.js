@@ -16,6 +16,7 @@ import {
     normalizeAccel, parseShortcutAction, readShortcuts,
 } from '../core/shortcuts.js';
 import {bindingSummary, gnomeBindings, takenOver} from './keybindings.js';
+import {iconName} from './icons.js';
 
 const MODIFIER_KEYS = new Set([
     Gdk.KEY_Shift_L, Gdk.KEY_Shift_R, Gdk.KEY_Control_L, Gdk.KEY_Control_R, Gdk.KEY_Alt_L,
@@ -244,7 +245,7 @@ export class ShortcutList {
             title: _('Keyboard shortcuts'),
             description: _('If GNOME uses the same keys, Quick Actions takes them over while it is on and gives them back afterwards.'),
         });
-        this._addRow = new Adw.ButtonRow({title: _('Add shortcut'), start_icon_name: 'list-add-symbolic'});
+        this._addRow = new Adw.ButtonRow({title: _('Add shortcut'), start_icon_name: iconName('list-add-symbolic')});
         this._addRow.connect('activated', () => this._edit(null));
         this.group.add(this._addRow);
         settings.connect('changed::shortcuts', () => this.refresh());
@@ -293,7 +294,7 @@ export class ShortcutList {
             });
             row.add_suffix(new Gtk.ShortcutLabel({accelerator: shortcut.accel, valign: Gtk.Align.CENTER}));
             const remove = new Gtk.Button({
-                icon_name: 'user-trash-symbolic', valign: Gtk.Align.CENTER, css_classes: ['flat'],
+                icon_name: iconName('user-trash-symbolic'), valign: Gtk.Align.CENTER, css_classes: ['flat'],
                 tooltip_text: _('Remove'),
             });
             remove.connect('clicked', () => writeList(this._settings, list.filter((_s, i) => i !== index)));
@@ -310,12 +311,12 @@ export class ShortcutList {
     touchRow(key, title) {
         const row = new Adw.ActionRow({title, activatable: true});
         const clear = new Gtk.Button({
-            icon_name: 'edit-clear-symbolic', valign: Gtk.Align.CENTER, css_classes: ['flat'],
+            icon_name: iconName('edit-clear-symbolic'), valign: Gtk.Align.CENTER, css_classes: ['flat'],
             tooltip_text: _('Remove'),
         });
         clear.connect('clicked', () => this._settings.set_string(key, ''));
         row.add_suffix(clear);
-        row.add_suffix(new Gtk.Image({icon_name: 'go-next-symbolic'}));
+        row.add_suffix(new Gtk.Image({icon_name: iconName('go-next-symbolic')}));
         row.refresh = () => {
             const value = this._settings.get_string(key);
             const set = parseShortcutAction(value) !== null;
