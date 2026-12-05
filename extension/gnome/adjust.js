@@ -150,6 +150,7 @@ class RoutedVolume {
 
     async begin() {
         const swipe = ++this._swipe;
+        this._ended = false;
         this._route = null;
         this._waiting = 0;
         let route = 'local';

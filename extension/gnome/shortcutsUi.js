@@ -10,7 +10,7 @@ import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import Gtk from 'gi://Gtk';
 
-import {_} from '../core/i18n.js';
+import {_, format} from '../core/i18n.js';
 import {
     APP_PREFIX, BUILTIN_SHORTCUT_ACTIONS, COMMAND_PREFIX, builtinShortcutLabel, findConflicts,
     normalizeAccel, parseShortcutAction, readShortcuts,
@@ -68,7 +68,7 @@ class ShortcutDialog {
         ];
         const stored = shortcut?.action ?? BUILTIN_SHORTCUT_ACTIONS[0].id;
         const parsed = parseShortcutAction(stored);
-        if (parsed?.type === 'provider' && !this._choices.some(c => c.value === stored))
+        if ((parsed?.type === 'provider' || parsed?.type === 'provider-step') && !this._choices.some(c => c.value === stored))
             this._choices.push({kind: 'value', value: stored, label: owner.label(stored)});
 
         this.dialog = new Adw.Dialog({
@@ -102,7 +102,11 @@ class ShortcutDialog {
         });
         group.add(this._actionRow);
 
-        const apps = owner.apps;
+        // a stored app that is not installed (any more) stays selectable: saving must not swap it
+        const apps = [...owner.apps];
+        if (parsed?.type === 'app' && !apps.some(a => a.id === parsed.appId))
+            apps.push({id: parsed.appId, name: format(_('%s (not installed)'), parsed.appId)});
+        this._appList = apps;
         this._appRow = new Adw.ComboRow({
             title: _('App'),
             model: Gtk.StringList.new(apps.map(a => a.name)),
@@ -153,7 +157,7 @@ class ShortcutDialog {
     _value() {
         const choice = this._choice();
         if (choice?.kind === 'app') {
-            const app = this._owner.apps[this._appRow.selected];
+            const app = this._appList[this._appRow.selected];
             return app ? APP_PREFIX + app.id : '';
         }
         if (choice?.kind === 'command')
@@ -189,8 +193,9 @@ class ShortcutDialog {
         if (MODIFIER_KEYS.has(keyval))
             return true;
         const key = Gdk.keyval_to_lower(keyval);
-        if (mask === 0 && (Gdk.keyval_to_unicode(key) !== 0 || key === Gdk.KEY_BackSpace || key === Gdk.KEY_Tab)) {
-            this._hint = _('Use at least one of Super, Ctrl, Alt or Shift with this key');
+        // Shift alone does not count: Shift+A is just a capital A and would be taken from typing
+        if ((mask === 0 || mask === Gdk.ModifierType.SHIFT_MASK) && (Gdk.keyval_to_unicode(key) !== 0 || key === Gdk.KEY_BackSpace || key === Gdk.KEY_Tab)) {
+            this._hint = _('Use Super, Ctrl or Alt (alone or with Shift) with this key');
             this._update();
             return true;
         }

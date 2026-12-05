@@ -5,7 +5,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: extension/core/gestures.js:39 extension/gnome/shortcutsUi.js:323
+#: extension/core/gestures.js:39 extension/gnome/shortcutsUi.js:328
 msgid "Nothing"
 msgstr ""
 
@@ -59,24 +59,24 @@ msgstr ""
 msgid "%s: down"
 msgstr ""
 
-#: extension/gnome/prefsCommon.js:38
+#: extension/gnome/prefsCommon.js:40
 #, c-format
 msgid "Version %s"
 msgstr ""
 
-#: extension/gnome/prefsCommon.js:64
+#: extension/gnome/prefsCommon.js:66
 msgid "System language"
 msgstr ""
 
-#: extension/gnome/prefsCommon.js:68 extension/gnome/prefsCommon.js:84
+#: extension/gnome/prefsCommon.js:74 extension/gnome/prefsCommon.js:94
 msgid "Language"
 msgstr ""
 
-#: extension/gnome/prefsCommon.js:69
+#: extension/gnome/prefsCommon.js:75
 msgid "Applies to the extension immediately and to this window when it is reopened"
 msgstr ""
 
-#: extension/gnome/prefsUi.js:28 extension/gnome/shortcutsUi.js:276
+#: extension/gnome/prefsUi.js:28 extension/gnome/shortcutsUi.js:281
 #, c-format
 msgid "%s (not available)"
 msgstr ""
@@ -166,7 +166,7 @@ msgstr ""
 msgid "Change shortcut"
 msgstr ""
 
-#: extension/gnome/shortcutsUi.js:75 extension/gnome/shortcutsUi.js:248
+#: extension/gnome/shortcutsUi.js:75 extension/gnome/shortcutsUi.js:253
 msgid "Add shortcut"
 msgstr ""
 
@@ -190,54 +190,59 @@ msgstr ""
 msgid "Action"
 msgstr ""
 
-#: extension/gnome/shortcutsUi.js:107
+#: extension/gnome/shortcutsUi.js:108
+#, c-format
+msgid "%s (not installed)"
+msgstr ""
+
+#: extension/gnome/shortcutsUi.js:111
 msgid "App"
 msgstr ""
 
-#: extension/gnome/shortcutsUi.js:112
+#: extension/gnome/shortcutsUi.js:116
 msgid "Command"
 msgstr ""
 
-#: extension/gnome/shortcutsUi.js:193
-msgid "Use at least one of Super, Ctrl, Alt or Shift with this key"
+#: extension/gnome/shortcutsUi.js:198
+msgid "Use Super, Ctrl or Alt (alone or with Shift) with this key"
 msgstr ""
 
-#: extension/gnome/shortcutsUi.js:220
+#: extension/gnome/shortcutsUi.js:225
 msgid "Press the new keys – Esc cancels"
 msgstr ""
 
-#: extension/gnome/shortcutsUi.js:222
+#: extension/gnome/shortcutsUi.js:227
 #, c-format
 msgid "Already used for: %s"
 msgstr ""
 
-#: extension/gnome/shortcutsUi.js:225 extension/gnome/shortcutsUi.js:292
+#: extension/gnome/shortcutsUi.js:230 extension/gnome/shortcutsUi.js:297
 #, c-format
 msgid "Instead of GNOME: %s"
 msgstr ""
 
-#: extension/gnome/shortcutsUi.js:227
+#: extension/gnome/shortcutsUi.js:232
 msgid "Click to record the keys"
 msgstr ""
 
-#: extension/gnome/shortcutsUi.js:245
+#: extension/gnome/shortcutsUi.js:250
 msgid "Keyboard shortcuts"
 msgstr ""
 
-#: extension/gnome/shortcutsUi.js:246
+#: extension/gnome/shortcutsUi.js:251
 msgid "If GNOME uses the same keys, Quick Actions takes them over while it is on and gives them back afterwards."
 msgstr ""
 
-#: extension/gnome/shortcutsUi.js:268
+#: extension/gnome/shortcutsUi.js:273
 #, c-format
 msgid "Open %s"
 msgstr ""
 
-#: extension/gnome/shortcutsUi.js:271
+#: extension/gnome/shortcutsUi.js:276
 #, c-format
 msgid "Run %s"
 msgstr ""
 
-#: extension/gnome/shortcutsUi.js:298 extension/gnome/shortcutsUi.js:315
+#: extension/gnome/shortcutsUi.js:303 extension/gnome/shortcutsUi.js:320
 msgid "Remove"
 msgstr ""

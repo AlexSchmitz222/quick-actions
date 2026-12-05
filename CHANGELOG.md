@@ -4,6 +4,20 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.2] - 2026-12-05
+
+### Fixed
+
+- Changing a shortcut or tap/hold no longer swaps its action silently when the stored one is
+  not available at the moment: an action of an extension that is not running (also the
+  stepped brightness ones) and an app that is not installed stay selected.
+- Shift plus a letter or digit is no longer accepted as a shortcut: it would take capital
+  letters away from typing.
+- A volume swipe that starts while the previous one still waits for an answer is no longer
+  finished early (its changes were lost).
+- The hold time is formatted in the chosen language.
+- README: the install example names the current release.
+
 ## [0.6.1] - 2026-12-05
 
 ### Fixed

@@ -47,7 +47,7 @@ It replaces Touchpad Gesture Customization – do not run both, they react to th
 Download the newest ZIP from [`releases/`](releases/) (or clone the repository) and run:
 
 ```bash
-gnome-extensions install --force releases/quick-actions@alexschmitz222.github.io-v0.3.0.shell-extension.zip
+gnome-extensions install --force releases/quick-actions@alexschmitz222.github.io-v0.6.2.shell-extension.zip
 gnome-extensions disable touchpad-gesture-customization@coooolapps.com   # if you used it
 ```
 
@@ -73,8 +73,8 @@ Then log out and back in and enable it as above.
 Open the preferences (Extensions app → Quick Actions).
 
 **Keyboard shortcuts:** *Add shortcut* asks for the keys right away – press the combination
-(Esc cancels), then choose the action. Keys that type text need at least one of Super, Ctrl,
-Alt or Shift; keys like Print or F1 … F12 work alone. With Media Deck the actions include
+(Esc cancels), then choose the action. Keys that type text need Super, Ctrl or
+Alt (alone or with Shift); keys like Print or F1 … F12 work alone. With Media Deck the actions include
 play or pause, next and previous track and its pop-up – for the player in the panel, also
 when it plays on another device. The first time GNOME asks whether the
 Extensions app may inhibit shortcuts while recording – allow it, otherwise combinations GNOME

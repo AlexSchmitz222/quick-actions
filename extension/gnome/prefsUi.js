@@ -6,7 +6,7 @@
 import Adw from 'gi://Adw';
 import Gtk from 'gi://Gtk';
 
-import {_} from '../core/i18n.js';
+import {_, number} from '../core/i18n.js';
 import {BUILTIN_ACTIONS, FINGERS, HORIZONTAL, SLOTS, allowedIn} from '../core/gestures.js';
 import {parseProviderAction, swipeChoices} from '../core/actions.js';
 import {shortcutChoices} from '../core/shortcuts.js';
@@ -107,7 +107,7 @@ export function buildPreferences(window, settings, ext) {
         3: [_('Tap with three fingers'), _('Hold three fingers')],
         4: [_('Tap with four fingers'), _('Hold four fingers')],
     };
-    const seconds = (HOLD_MS / 1000).toLocaleString();
+    const seconds = number(HOLD_MS / 1000, 1);
     for (const fingers of FINGERS) {
         const group = new Adw.PreferencesGroup({
             title: groupTitles[fingers],
