@@ -58,7 +58,7 @@ for (const [title, subtitle] of Object.entries(expected)) {
 // the clear button of a set slot empties it, and the row follows
 const findClear = w => {
     for (let c = w.get_first_child(); c; c = c.get_next_sibling()) {
-        if (c instanceof Gtk.Button && c.icon_name?.endsWith('edit-clear-symbolic'))
+        if (c instanceof Gtk.Button && c.icon_name === 'quick-actions-edit-clear-symbolic')
             return c;
         const found = findClear(c);
         if (found)
